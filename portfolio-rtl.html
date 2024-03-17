@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en" dir="rtl" data-bs-theme="auto">
+<head>
+
+    <!-- Include JavaScript for color modes -->
+    <script src="./assets/js/color-modes.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Update the 'content' attribute to reflect the actual content description -->
+    <meta name="description" content="your_description_goes_here">
+
+    <!-- Modify the 'content' attribute to include appropriate keywords -->
+    <meta name="keywords" content="your_keywords_goes_here">
+
+    <meta name="author" content="tigmatemplate">
+    <meta name="generator" content="Bootstrap">
+
+    <!-- Change the text within the <title> tag to match the webpage's content -->
+    <title> your_title_goes_here </title>
+
+    <!-- 
+        Set the website's favicon and Apple touch icon using the files in the assets/logo folder. You can change these files to your own icons by replacing them with the same names and sizes.
+
+        Be careful if you change the site.webmanifest file, as you need to update the src attribute of the icons array to match the new path of your icon files. Otherwise, your icons may not display correctly on some devices. 
+    -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/logo/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/logo/favicon-16x16.png">
+    <link rel="manifest" href="./assets/logo/site.webmanifest">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./assets/libraries/aos/aos.css">
+    <link rel="stylesheet" href="./assets/css/main.min.rtl.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <!-- Update the 'title' and 'description' content below to enhance social sharing -->
+    <meta property="og:title" content="your_title_goes_here">
+    <meta property="og:description" content="your_description_goes_here">
+    <!-- Update with actual absolute image URL like: https://example.com/main.jpg -->
+    <meta property="og:image" content="your_absolute_image_url_goes_here">
+    <!-- Update with the absolute URL of the content like: https://example.com/index.html -->
+    <meta property="og:url" content="your_absolute_content_url_goes_here">
+    <!-- Update with the type of object you’re sharing. (e.g., article, website, etc.) -->
+    <meta property="og:type" content="website">
+    <!-- Defines the content language -->
+    <meta property="og:locale" content="en_US">
+
+    
+    <!-- X/Twitter Card Meta Tags for Social Sharing -->
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Update with your X/Twitter handle -->
+    <meta name="twitter:site" content="@yourtwitterhandle"> 
+    <!-- Update the 'title' and 'description' content below to enhance social sharing -->
+    <meta name="twitter:title" content="your_title_goes_here"> 
+    <meta name="twitter:description" content="your_description_goes_here">
+    <!-- Update with actual absolute image URL like: https://example.com/main.jpg -->
+    <meta name="twitter:image" content="your_absolute_image_url_goes_here"> 
+    
+    <!-- 
+        The following line specifies the canonical URL for this page.
+        Replace your_canonical_url_goes_here with the actual canonical URL if needed like: https://example.com/index.html
+        Or just remove it!!!!
+    -->
+    <link rel="canonical" href="your_canonical_url_goes_here">
+
+</head>
+<body>
+
+    <!-- loader-wrapper -->
+    <div class="loader-wrapper">
+        <div class="spinner-grow text-primary p-5" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    
+
+    <!-- header top -->
+    <div class="navigation position-absolute w-100">
+        <nav class="navbar navbar-expand-xl px-2 max-w-3xl mx-auto" aria-label="Offcanvas navbar large">
+            <div class="container px-3 py-2 mt-3 bg-body-tertiary rounded-pill shadow" style="border: 1px solid rgba(var(--bs-emphasis-color-rgb), 0.05);">
+                <a class="navbar-brand p-1 ps-0" href="./index.html">
+                    <!-- <img src="./assets/logo/logo.png" height="32" alt="logo"> -->
+                    <strong class="ms-2"> Ethan Wilson </strong>
+                </a>
+
+                <div class="dropdown order-xl-last ms-auto ms-xl-2 me-2 me-xl-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <symbol id="check2" viewBox="0 0 16 16">
+                            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                        </symbol>
+                        <symbol id="circle-half" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+                        </symbol>
+                        <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+                            <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+                        </symbol>
+                        <symbol id="sun-fill" viewBox="0 0 16 16">
+                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+                        </symbol>
+                    </svg>
+
+                    <button class="btn btn-primary btn-sm text-white rounded-4 dropdown-toggle d-flex align-items-center"
+                        id="bd-theme"
+                        type="button"
+                        aria-expanded="false"
+                        data-bs-toggle="dropdown"
+                        aria-label="Toggle theme (auto)">
+                        <svg fill="currentColor" class="bi my-1 theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+                        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+                    </button>
+
+                    <ul class="p-1 dropdown-menu dropdown-menu-end dropdown-menu-hover end-0 rounded-3 text-body-emphasis bg-body-tertiary shadow-sm"
+                        style="--bs-dropdown-min-width: 9rem;" 
+                        aria-labelledby="bd-theme-text"
+                        >
+
+                        <li style="color: var(--bs-tertiary-bg);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="d-inline-block position-absolute top-0 end-0 translate-middle mt-n1" 
+                                viewBox="0 0 16 16">
+                                <path class="carret-dropdown-path" d="m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z"/>
+                            </svg>
+                        </li>
+
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center rounded-1" data-bs-theme-value="light" aria-pressed="false">
+                                <svg fill="currentColor" class="bi me-2 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+                                Light
+                                <svg fill="currentColor" class="bi ms-auto d-none active-check" width="1em" height="1em"><use href="#check2"></use></svg>
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center rounded-1 my-1" data-bs-theme-value="dark" aria-pressed="false">
+                                <svg fill="currentColor" class="bi me-2 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+                                Dark
+                                <svg fill="currentColor" class="bi ms-auto d-none active-check" width="1em" height="1em"><use href="#check2"></use></svg>
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center rounded-1 active" data-bs-theme-value="auto" aria-pressed="true">
+                                <svg fill="currentColor" class="bi me-2 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+                                Auto
+                                <svg fill="currentColor" class="bi ms-auto d-none active-check" width="1em" height="1em"><use href="#check2"></use></svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="navbar-toggler collapsed" 
+                        type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2"
+                        aria-controls="offcanvasNavbar2" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="toggler-icon top-bar"></span>
+                    <span class="toggler-icon middle-bar"></span>
+                    <span class="toggler-icon bottom-bar"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end border-0 rounded-start-0 rounded-start-sm-5" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
+                    <div class="offcanvas-header px-4 pt-4 pb-0">
+                        <h5 class="offcanvas-title m-0" id="offcanvasNavbar2Label">
+                            <a class="navbar-brand px-2 py-1" href="javascript:;">
+                                <img src="./assets/logo/logo.png" height="32" alt="logo">
+                            </a>
+                        </h5>
+                        <button type="button" class="btn-close text-body-emphasis" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav align-items-xl-center justify-content-center flex-grow-1 column-gap-2 row-gap-2">
+                            <li class="nav-item ms-xl-auto" data-bs-dismiss="offcanvas">
+                                <a href="javascript:;" onclick="scrollToSection('#home')"
+                                    class="nav-link rounded-5 px-3 text-base fw-semibold leading-6 text-body-emphasis bg-body-secondary-hover">
+                                    Home
+                                </a>
+                            </li>
+
+                            <li class="nav-item" data-bs-dismiss="offcanvas">
+                                <a href="javascript:;" onclick="scrollToSection('#projects')"
+                                    class="nav-link rounded-5 px-3 text-base fw-semibold leading-6 text-body-emphasis bg-body-secondary-hover">
+                                    Projects
+                                </a>
+                            </li>
+
+                            <li class="nav-item" data-bs-dismiss="offcanvas">
+                                <a href="javascript:;" onclick="scrollToSection('#services')"
+                                    class="nav-link rounded-5 px-3 text-base fw-semibold leading-6 text-body-emphasis bg-body-secondary-hover">
+                                    Services
+                                </a>
+                            </li>
+
+                            <li class="nav-item ms-xl-auto" data-bs-dismiss="offcanvas">
+                                <a href="javascript:;" onclick="scrollToSection('#contact-me')"
+                                    class="nav-link rounded-5 border px-3 text-center text-base fw-semibold leading-6 text-body-emphasis bg-body-secondary-hover">
+                                    Let's chat
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <!-- Hero -->
+    <div id="home" class="d-flex align-items-center">
+        <div class="container">
+            <div class="pt-9 pt-md-10 pt-xl-11">
+                <div class="row gy-5 align-items-center justify-content-between">
+                    <div class="col-12 col-xl-6 text-center text-xl-start order-xl-last">
+                        <div class="max-w-2xl mx-auto mx-xl-0">
+                            <span class="badge border p-2 text-body-emphasis d-inline-flex align-items-center justify-content-between gap-2 rounded-pill fw-medium bg-body-tertiary" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                                <svg class="text-success" viewBox="0 0 6 6" aria-hidden="true" fill="currentColor" width="0.575rem" height="0.575rem">
+                                    <circle cx="3" cy="3" r="3"></circle>
+                                </svg>
+                                Available for hiring!
+                            </span>
+
+                            <h1 class="m-0 mt-4 text-body-emphasis fw-bold tracking-tight text-6xl" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                                UX/UI designer & Web Developer.
+                            </h1>
+                            <p class="m-0 mt-4 text-lg leading-8 text-body-secondary" data-aos-delay="100" data-aos="fade" data-aos-duration="3000">
+                                I design and develop high-end web experiences for design-driven companies that value attention to detail.
+                            </p>
+                            <div class="my-4 pt-3 column-gap-3" data-aos-delay="150" data-aos="fade" data-aos-duration="3000">
+                                <a href="javascript:;" class="btn btn-lg btn-primary text-sm fw-semibold text-white">
+                                    Contact me
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-xl-5" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                        <div class="max-w-2xl mx-auto mx-xl-0">
+                            <div class="ratio" style="--bs-aspect-ratio: 76.66%;">
+                                <svg width="1918" height="1344" viewBox="0 0 1918 1344" fill="none" xmlns="http://www.w3.org/2000/svg" class="rtl-flip">
+                                    <mask id="svgmask1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-1" y="-1" width="1919" height="1345">
+                                    <path d="M1842.23 369.692L1457.29 53.6092C1415.07 18.9466 1362.14 0 1307.52 0H46C20.5949 0 0 20.5949 0 46V1297.5C0 1322.91 20.5949 1343.5 46 1343.5H1871.5C1896.91 1343.5 1917.5 1322.91 1917.5 1297.5V528.897C1917.5 467.238 1889.88 408.821 1842.23 369.692Z" fill="#D9D9D9" stroke="black"/>
+                                    </mask>
+
+                                    <image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="./assets/img/bg/bg1.jpg" mask="url(#svgmask1)" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"></image>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+
+    <div class="overflow-hidden py-7 py-md-8 py-xl-9">
+        <div class="container">
+            <h2 class="m-0 mb-5 text-body-emphasis text-lg leading-8 fw-semibold text-center">
+                Trusted by the world’s most innovative teams at
+            </h2>
+
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-5 justify-content-center align-items-center g-4">
+                <div class="px-5 py-3 text-center" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                    <svg class="img-fuild" viewBox="0 0 225 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="18.1855" y="36.7036" width="29.4123" height="8.99589" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="18.1853" cy="27.7278" r="17.9715" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="46.0872" cy="22.9998" r="22.6995" fill="var(--bs-emphasis-color)"/>
+                        <path d="M97.4171 35.956C94.7318 35.956 92.4264 35.386 90.5011 34.246C88.5758 33.0807 87.0938 31.472 86.0551 29.42C85.0164 27.3427 84.4971 24.9487 84.4971 22.238C84.4971 19.5273 85.0164 17.1333 86.0551 15.056C87.0938 12.9787 88.5758 11.3573 90.5011 10.192C92.4264 9.02667 94.7318 8.444 97.4171 8.444C100.609 8.444 103.218 9.242 105.245 10.838C107.297 12.4087 108.576 14.6253 109.083 17.488H103.725C103.396 16.044 102.686 14.9167 101.597 14.106C100.533 13.27 99.1144 12.852 97.3411 12.852C94.8838 12.852 92.9584 13.688 91.5651 15.36C90.1718 17.032 89.4751 19.3247 89.4751 22.238C89.4751 25.1513 90.1718 27.444 91.5651 29.116C92.9584 30.7627 94.8838 31.586 97.3411 31.586C99.1144 31.586 100.533 31.206 101.597 30.446C102.686 29.6607 103.396 28.584 103.725 27.216H109.083C108.576 29.952 107.297 32.0927 105.245 33.638C103.218 35.1833 100.609 35.956 97.4171 35.956ZM113.275 35.5V8.14H118.139V35.5H113.275ZM132.153 35.956C130.329 35.956 128.682 35.538 127.213 34.702C125.769 33.866 124.616 32.7133 123.755 31.244C122.919 29.7493 122.501 28.0267 122.501 26.076C122.501 24.1253 122.931 22.4153 123.793 20.946C124.654 19.4513 125.807 18.286 127.251 17.45C128.72 16.614 130.367 16.196 132.191 16.196C133.989 16.196 135.611 16.614 137.055 17.45C138.524 18.286 139.677 19.4513 140.513 20.946C141.374 22.4153 141.805 24.1253 141.805 26.076C141.805 28.0267 141.374 29.7493 140.513 31.244C139.677 32.7133 138.524 33.866 137.055 34.702C135.585 35.538 133.951 35.956 132.153 35.956ZM132.153 31.738C133.419 31.738 134.521 31.2693 135.459 30.332C136.396 29.3693 136.865 27.9507 136.865 26.076C136.865 24.2013 136.396 22.7953 135.459 21.858C134.521 20.8953 133.432 20.414 132.191 20.414C130.899 20.414 129.784 20.8953 128.847 21.858C127.935 22.7953 127.479 24.2013 127.479 26.076C127.479 27.9507 127.935 29.3693 128.847 30.332C129.784 31.2693 130.886 31.738 132.153 31.738ZM153.222 35.956C150.866 35.956 149.042 35.2213 147.75 33.752C146.483 32.2827 145.85 30.1293 145.85 27.292V16.652H150.676V26.836C150.676 28.4573 151.005 29.6987 151.664 30.56C152.322 31.4213 153.361 31.852 154.78 31.852C156.122 31.852 157.224 31.3707 158.086 30.408C158.972 29.4453 159.416 28.1027 159.416 26.38V16.652H164.28V35.5H159.986L159.606 32.308C159.023 33.4227 158.174 34.3093 157.06 34.968C155.97 35.6267 154.691 35.956 153.222 35.956ZM177.937 35.956C176.163 35.956 174.58 35.5253 173.187 34.664C171.793 33.8027 170.691 32.6247 169.881 31.13C169.07 29.6353 168.665 27.938 168.665 26.038C168.665 24.138 169.07 22.4533 169.881 20.984C170.691 19.4893 171.793 18.324 173.187 17.488C174.58 16.6267 176.163 16.196 177.937 16.196C179.355 16.196 180.597 16.462 181.661 16.994C182.725 17.526 183.586 18.2733 184.245 19.236V8.14H189.109V35.5H184.777L184.245 32.802C183.637 33.638 182.826 34.3727 181.813 35.006C180.825 35.6393 179.533 35.956 177.937 35.956ZM178.963 31.7C180.533 31.7 181.813 31.1807 182.801 30.142C183.814 29.078 184.321 27.7227 184.321 26.076C184.321 24.4293 183.814 23.0867 182.801 22.048C181.813 20.984 180.533 20.452 178.963 20.452C177.417 20.452 176.138 20.9713 175.125 22.01C174.111 23.0487 173.605 24.3913 173.605 26.038C173.605 27.6847 174.111 29.04 175.125 30.104C176.138 31.168 177.417 31.7 178.963 31.7ZM194.062 35.5V8.14H198.926V35.5H194.062ZM206.252 43.86L210.622 34.246H209.482L202.148 16.652H207.43L212.712 29.914L218.222 16.652H223.39L211.42 43.86H206.252Z" fill="var(--bs-emphasis-color)"/>
+                    </svg>
+                </div>
+
+                <div class="px-5 py-3 text-center" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                    <svg class="img-fuild" viewBox="0 0 219 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M86.8634 41.9565C84.1781 41.9565 81.8727 41.3865 79.9474 40.2465C78.0221 39.0812 76.5401 37.4725 75.5014 35.4205C74.4627 33.3432 73.9434 30.9492 73.9434 28.2385C73.9434 25.5278 74.4627 23.1338 75.5014 21.0565C76.5401 18.9792 78.0221 17.3578 79.9474 16.1925C81.8727 15.0272 84.1781 14.4445 86.8634 14.4445C90.0554 14.4445 92.6647 15.2425 94.6914 16.8385C96.7434 18.4092 98.0227 20.6258 98.5294 23.4885H93.1714C92.8421 22.0445 92.1327 20.9172 91.0434 20.1065C89.9794 19.2705 88.5607 18.8525 86.7874 18.8525C84.3301 18.8525 82.4047 19.6885 81.0114 21.3605C79.6181 23.0325 78.9214 25.3252 78.9214 28.2385C78.9214 31.1518 79.6181 33.4445 81.0114 35.1165C82.4047 36.7632 84.3301 37.5865 86.7874 37.5865C88.5607 37.5865 89.9794 37.2065 91.0434 36.4465C92.1327 35.6612 92.8421 34.5845 93.1714 33.2165H98.5294C98.0227 35.9525 96.7434 38.0932 94.6914 39.6385C92.6647 41.1838 90.0554 41.9565 86.8634 41.9565ZM109.219 41.9565C107.598 41.9565 106.268 41.7032 105.229 41.1965C104.19 40.6645 103.418 39.9678 102.911 39.1065C102.404 38.2452 102.151 37.2952 102.151 36.2565C102.151 34.5085 102.835 33.0898 104.203 32.0005C105.571 30.9112 107.623 30.3665 110.359 30.3665H115.147V29.9105C115.147 28.6185 114.78 27.6685 114.045 27.0605C113.31 26.4525 112.398 26.1485 111.309 26.1485C110.321 26.1485 109.46 26.3892 108.725 26.8705C107.99 27.3265 107.534 28.0105 107.357 28.9225H102.607C102.734 27.5545 103.19 26.3638 103.975 25.3505C104.786 24.3372 105.824 23.5645 107.091 23.0325C108.358 22.4752 109.776 22.1965 111.347 22.1965C114.032 22.1965 116.148 22.8678 117.693 24.2105C119.238 25.5532 120.011 27.4532 120.011 29.9105V41.5005H115.869L115.413 38.4605C114.856 39.4738 114.07 40.3098 113.057 40.9685C112.069 41.6272 110.79 41.9565 109.219 41.9565ZM110.321 38.1565C111.714 38.1565 112.791 37.7005 113.551 36.7885C114.336 35.8765 114.83 34.7492 115.033 33.4065H110.891C109.599 33.4065 108.674 33.6472 108.117 34.1285C107.56 34.5845 107.281 35.1545 107.281 35.8385C107.281 36.5732 107.56 37.1432 108.117 37.5485C108.674 37.9538 109.409 38.1565 110.321 38.1565ZM124.653 41.5005V22.6525H128.947L129.365 25.1985C129.973 24.2865 130.771 23.5645 131.759 23.0325C132.772 22.4752 133.937 22.1965 135.255 22.1965C138.168 22.1965 140.233 23.3238 141.449 25.5785C142.133 24.5398 143.045 23.7165 144.185 23.1085C145.35 22.5005 146.617 22.1965 147.985 22.1965C150.442 22.1965 152.329 22.9312 153.647 24.4005C154.964 25.8698 155.623 28.0232 155.623 30.8605V41.5005H150.759V31.3165C150.759 29.6952 150.442 28.4538 149.809 27.5925C149.201 26.7312 148.251 26.3005 146.959 26.3005C145.641 26.3005 144.577 26.7818 143.767 27.7445C142.981 28.7072 142.589 30.0498 142.589 31.7725V41.5005H137.725V31.3165C137.725 29.6952 137.408 28.4538 136.775 27.5925C136.141 26.7312 135.166 26.3005 133.849 26.3005C132.557 26.3005 131.505 26.7818 130.695 27.7445C129.909 28.7072 129.517 30.0498 129.517 31.7725V41.5005H124.653ZM169.399 41.9565C167.499 41.9565 165.814 41.5512 164.345 40.7405C162.875 39.9298 161.723 38.7898 160.887 37.3205C160.051 35.8512 159.633 34.1538 159.633 32.2285C159.633 30.2778 160.038 28.5425 160.849 27.0225C161.685 25.5025 162.825 24.3245 164.269 23.4885C165.738 22.6272 167.461 22.1965 169.437 22.1965C171.286 22.1965 172.92 22.6018 174.339 23.4125C175.757 24.2232 176.859 25.3378 177.645 26.7565C178.455 28.1498 178.861 29.7078 178.861 31.4305C178.861 31.7092 178.848 32.0005 178.823 32.3045C178.823 32.6085 178.81 32.9252 178.785 33.2545H164.459C164.56 34.7238 165.067 35.8765 165.979 36.7125C166.916 37.5485 168.043 37.9665 169.361 37.9665C170.349 37.9665 171.172 37.7512 171.831 37.3205C172.515 36.8645 173.021 36.2818 173.351 35.5725H178.291C177.936 36.7632 177.341 37.8525 176.505 38.8405C175.694 39.8032 174.681 40.5632 173.465 41.1205C172.274 41.6778 170.919 41.9565 169.399 41.9565ZM169.437 26.1485C168.246 26.1485 167.195 26.4905 166.283 27.1745C165.371 27.8332 164.788 28.8465 164.535 30.2145H173.921C173.845 28.9732 173.389 27.9852 172.553 27.2505C171.717 26.5158 170.678 26.1485 169.437 26.1485ZM182.951 41.5005V22.6525H187.283L187.739 26.1865C188.423 24.9705 189.348 24.0078 190.513 23.2985C191.704 22.5638 193.097 22.1965 194.693 22.1965V27.3265H193.325C192.261 27.3265 191.311 27.4912 190.475 27.8205C189.639 28.1498 188.981 28.7198 188.499 29.5305C188.043 30.3412 187.815 31.4685 187.815 32.9125V41.5005H182.951ZM204.516 41.9565C202.895 41.9565 201.565 41.7032 200.526 41.1965C199.487 40.6645 198.715 39.9678 198.208 39.1065C197.701 38.2452 197.448 37.2952 197.448 36.2565C197.448 34.5085 198.132 33.0898 199.5 32.0005C200.868 30.9112 202.92 30.3665 205.656 30.3665H210.444V29.9105C210.444 28.6185 210.077 27.6685 209.342 27.0605C208.607 26.4525 207.695 26.1485 206.606 26.1485C205.618 26.1485 204.757 26.3892 204.022 26.8705C203.287 27.3265 202.831 28.0105 202.654 28.9225H197.904C198.031 27.5545 198.487 26.3638 199.272 25.3505C200.083 24.3372 201.121 23.5645 202.388 23.0325C203.655 22.4752 205.073 22.1965 206.644 22.1965C209.329 22.1965 211.445 22.8678 212.99 24.2105C214.535 25.5532 215.308 27.4532 215.308 29.9105V41.5005H211.166L210.71 38.4605C210.153 39.4738 209.367 40.3098 208.354 40.9685C207.366 41.6272 206.087 41.9565 204.516 41.9565ZM205.618 38.1565C207.011 38.1565 208.088 37.7005 208.848 36.7885C209.633 35.8765 210.127 34.7492 210.33 33.4065H206.188C204.896 33.4065 203.971 33.6472 203.414 34.1285C202.857 34.5845 202.578 35.1545 202.578 35.8385C202.578 36.5732 202.857 37.1432 203.414 37.5485C203.971 37.9538 204.706 38.1565 205.618 38.1565Z" fill="var(--bs-emphasis-color)"/>
+                        <mask id="mask0_1219_43368" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="58" height="58">
+                        <circle cx="29.3574" cy="29" r="28.5918" fill="#C4C4C4"/>
+                        </mask>
+                        <g mask="url(#mask0_1219_43368)">
+                        <circle cx="15.7553" cy="-4.66944" r="23.7214" transform="rotate(-22 15.7553 -4.66944)" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="42.9623" cy="62.6685" r="23.7214" transform="rotate(-22 42.9623 62.6685)" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="-4.31014" cy="42.603" r="23.7214" transform="rotate(-22 -4.31014 42.603)" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="62.4037" cy="13.8545" r="23.7214" transform="rotate(-22 62.4037 13.8545)" fill="var(--bs-emphasis-color)"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="px-5 py-3 text-center" data-aos-delay="100" data-aos="fade" data-aos-duration="3000">
+                    <svg class="img-fuild" viewBox="0 0 201 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M72.2422 38.5585C70.2915 38.5585 68.5688 38.2292 67.0742 37.5705C65.5795 36.8865 64.4015 35.9239 63.5402 34.6825C62.6788 33.4159 62.2355 31.8832 62.2102 30.0845H67.3402C67.3908 31.3259 67.8342 32.3772 68.6702 33.2385C69.5315 34.0745 70.7095 34.4925 72.2042 34.4925C73.4962 34.4925 74.5222 34.1885 75.2822 33.5805C76.0422 32.9472 76.4222 32.1112 76.4222 31.0725C76.4222 29.9832 76.0802 29.1345 75.3962 28.5265C74.7375 27.9185 73.8508 27.4245 72.7362 27.0445C71.6215 26.6645 70.4308 26.2592 69.1642 25.8285C67.1122 25.1192 65.5415 24.2072 64.4522 23.0925C63.3882 21.9779 62.8562 20.4959 62.8562 18.6465C62.8308 17.0759 63.1982 15.7332 63.9582 14.6185C64.7435 13.4785 65.8075 12.6045 67.1502 11.9965C68.4928 11.3632 70.0382 11.0465 71.7862 11.0465C73.5595 11.0465 75.1175 11.3632 76.4602 11.9965C77.8282 12.6299 78.8922 13.5165 79.6522 14.6565C80.4375 15.7965 80.8555 17.1519 80.9062 18.7225H75.7002C75.6748 17.7852 75.3075 16.9619 74.5982 16.2525C73.9142 15.5179 72.9515 15.1505 71.7102 15.1505C70.6462 15.1252 69.7468 15.3912 69.0122 15.9485C68.3028 16.4805 67.9482 17.2659 67.9482 18.3045C67.9482 19.1912 68.2268 19.9005 68.7842 20.4325C69.3415 20.9392 70.1015 21.3699 71.0642 21.7245C72.0268 22.0792 73.1288 22.4592 74.3702 22.8645C75.6875 23.3205 76.8908 23.8525 77.9802 24.4605C79.0695 25.0685 79.9435 25.8792 80.6022 26.8925C81.2608 27.8805 81.5902 29.1599 81.5902 30.7305C81.5902 32.1239 81.2355 33.4159 80.5262 34.6065C79.8168 35.7972 78.7655 36.7599 77.3722 37.4945C75.9788 38.2039 74.2688 38.5585 72.2422 38.5585ZM94.118 38.1025C92.142 38.1025 90.5587 37.6212 89.368 36.6585C88.1773 35.6959 87.582 33.9859 87.582 31.5285V23.3205H84.352V19.2545H87.582L88.152 14.2005H92.446V19.2545H97.538V23.3205H92.446V31.5665C92.446 32.4785 92.636 33.1119 93.016 33.4665C93.4213 33.7959 94.1053 33.9605 95.068 33.9605H97.424V38.1025H94.118ZM108.212 38.5585C106.591 38.5585 105.261 38.3052 104.222 37.7985C103.183 37.2665 102.411 36.5699 101.904 35.7085C101.397 34.8472 101.144 33.8972 101.144 32.8585C101.144 31.1105 101.828 29.6919 103.196 28.6025C104.564 27.5132 106.616 26.9685 109.352 26.9685H114.14V26.5125C114.14 25.2205 113.773 24.2705 113.038 23.6625C112.303 23.0545 111.391 22.7505 110.302 22.7505C109.314 22.7505 108.453 22.9912 107.718 23.4725C106.983 23.9285 106.527 24.6125 106.35 25.5245H101.6C101.727 24.1565 102.183 22.9659 102.968 21.9525C103.779 20.9392 104.817 20.1665 106.084 19.6345C107.351 19.0772 108.769 18.7985 110.34 18.7985C113.025 18.7985 115.141 19.4699 116.686 20.8125C118.231 22.1552 119.004 24.0552 119.004 26.5125V38.1025H114.862L114.406 35.0625C113.849 36.0759 113.063 36.9119 112.05 37.5705C111.062 38.2292 109.783 38.5585 108.212 38.5585ZM109.314 34.7585C110.707 34.7585 111.784 34.3025 112.544 33.3905C113.329 32.4785 113.823 31.3512 114.026 30.0085H109.884C108.592 30.0085 107.667 30.2492 107.11 30.7305C106.553 31.1865 106.274 31.7565 106.274 32.4405C106.274 33.1752 106.553 33.7452 107.11 34.1505C107.667 34.5559 108.402 34.7585 109.314 34.7585ZM123.646 38.1025V19.2545H127.978L128.434 22.7885C129.118 21.5725 130.042 20.6099 131.208 19.9005C132.398 19.1659 133.792 18.7985 135.388 18.7985V23.9285H134.02C132.956 23.9285 132.006 24.0932 131.17 24.4225C130.334 24.7519 129.675 25.3219 129.194 26.1325C128.738 26.9432 128.51 28.0705 128.51 29.5145V38.1025H123.646ZM147.11 38.1025C145.134 38.1025 143.551 37.6212 142.36 36.6585C141.17 35.6959 140.574 33.9859 140.574 31.5285V23.3205H137.344V19.2545H140.574L141.144 14.2005H145.438V19.2545H150.53V23.3205H145.438V31.5665C145.438 32.4785 145.628 33.1119 146.008 33.4665C146.414 33.7959 147.098 33.9605 148.06 33.9605H150.416V38.1025H147.11ZM161.774 38.5585C159.418 38.5585 157.594 37.8239 156.302 36.3545C155.036 34.8852 154.402 32.7319 154.402 29.8945V19.2545H159.228V29.4385C159.228 31.0599 159.558 32.3012 160.216 33.1625C160.875 34.0239 161.914 34.4545 163.332 34.4545C164.675 34.4545 165.777 33.9732 166.638 33.0105C167.525 32.0479 167.968 30.7052 167.968 28.9825V19.2545H172.832V38.1025H168.538L168.158 34.9105C167.576 36.0252 166.727 36.9119 165.612 37.5705C164.523 38.2292 163.244 38.5585 161.774 38.5585ZM177.825 46.4625V19.2545H182.157L182.689 21.9525C183.297 21.1165 184.095 20.3819 185.083 19.7485C186.097 19.1152 187.401 18.7985 188.997 18.7985C190.771 18.7985 192.354 19.2292 193.747 20.0905C195.141 20.9519 196.243 22.1299 197.053 23.6245C197.864 25.1192 198.269 26.8165 198.269 28.7165C198.269 30.6165 197.864 32.3139 197.053 33.8085C196.243 35.2779 195.141 36.4432 193.747 37.3045C192.354 38.1405 190.771 38.5585 188.997 38.5585C187.579 38.5585 186.337 38.2925 185.273 37.7605C184.209 37.2285 183.348 36.4812 182.689 35.5185V46.4625H177.825ZM187.971 34.3025C189.517 34.3025 190.796 33.7832 191.809 32.7445C192.823 31.7059 193.329 30.3632 193.329 28.7165C193.329 27.0699 192.823 25.7145 191.809 24.6505C190.796 23.5865 189.517 23.0545 187.971 23.0545C186.401 23.0545 185.109 23.5865 184.095 24.6505C183.107 25.6892 182.613 27.0319 182.613 28.6785C182.613 30.3252 183.107 31.6805 184.095 32.7445C185.109 33.7832 186.401 34.3025 187.971 34.3025Z" fill="var(--bs-emphasis-color)"/>
+                        <path d="M0.423828 21.0569C0.423828 9.63621 9.68211 0.37793 21.1028 0.37793V28.9434C21.1028 40.364 11.8445 49.6223 0.423828 49.6223V21.0569Z" fill="var(--bs-emphasis-color)"/>
+                        <path d="M24.1025 11.6147C24.1025 5.40881 29.1334 0.37793 35.3393 0.37793C41.5452 0.37793 46.5761 5.4088 46.5761 11.6147V12.2635C46.5761 18.4694 41.5452 23.5002 35.3393 23.5002C29.1334 23.5002 24.1025 18.4694 24.1025 12.2635V11.6147Z" fill="var(--bs-emphasis-color)"/>
+                        <path d="M24.1025 37.7368C24.1025 31.5309 29.1334 26.5 35.3393 26.5C41.5452 26.5 46.5761 31.5309 46.5761 37.7368V38.3855C46.5761 44.5914 41.5452 49.6223 35.3393 49.6223C29.1334 49.6223 24.1025 44.5914 24.1025 38.3855V37.7368Z" fill="var(--bs-emphasis-color)"/>
+                    </svg>
+                </div>
+
+                <div class="px-5 py-3 text-center" data-aos-delay="150" data-aos="fade" data-aos-duration="3000">
+                    <svg class="img-fuild" viewBox="0 0 159 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50.8642 36.3286L60.5922 9.72861H66.0642L75.7922 36.3286H70.6242L68.4962 30.1726H58.1222L55.9562 36.3286H50.8642ZM59.4522 26.3726H67.1662L63.2902 15.3146L59.4522 26.3726ZM79.1048 44.6886V17.4806H83.4368L83.9688 20.1786C84.5768 19.3426 85.3748 18.6079 86.3628 17.9746C87.3761 17.3413 88.6808 17.0246 90.2768 17.0246C92.0501 17.0246 93.6334 17.4553 95.0268 18.3166C96.4201 19.1779 97.5221 20.3559 98.3328 21.8506C99.1434 23.3453 99.5488 25.0426 99.5488 26.9426C99.5488 28.8426 99.1434 30.5399 98.3328 32.0346C97.5221 33.5039 96.4201 34.6693 95.0268 35.5306C93.6334 36.3666 92.0501 36.7846 90.2768 36.7846C88.8581 36.7846 87.6168 36.5186 86.5528 35.9866C85.4888 35.4546 84.6274 34.7073 83.9688 33.7446V44.6886H79.1048ZM89.2508 32.5286C90.7961 32.5286 92.0754 32.0093 93.0888 30.9706C94.1021 29.9319 94.6088 28.5893 94.6088 26.9426C94.6088 25.2959 94.1021 23.9406 93.0888 22.8766C92.0754 21.8126 90.7961 21.2806 89.2508 21.2806C87.6801 21.2806 86.3881 21.8126 85.3748 22.8766C84.3868 23.9153 83.8928 25.2579 83.8928 26.9046C83.8928 28.5513 84.3868 29.9066 85.3748 30.9706C86.3881 32.0093 87.6801 32.5286 89.2508 32.5286ZM103.894 44.6886V17.4806H108.226L108.758 20.1786C109.366 19.3426 110.164 18.6079 111.152 17.9746C112.165 17.3413 113.47 17.0246 115.066 17.0246C116.839 17.0246 118.422 17.4553 119.816 18.3166C121.209 19.1779 122.311 20.3559 123.122 21.8506C123.932 23.3453 124.338 25.0426 124.338 26.9426C124.338 28.8426 123.932 30.5399 123.122 32.0346C122.311 33.5039 121.209 34.6693 119.816 35.5306C118.422 36.3666 116.839 36.7846 115.066 36.7846C113.647 36.7846 112.406 36.5186 111.342 35.9866C110.278 35.4546 109.416 34.7073 108.758 33.7446V44.6886H103.894ZM114.04 32.5286C115.585 32.5286 116.864 32.0093 117.878 30.9706C118.891 29.9319 119.398 28.5893 119.398 26.9426C119.398 25.2959 118.891 23.9406 117.878 22.8766C116.864 21.8126 115.585 21.2806 114.04 21.2806C112.469 21.2806 111.177 21.8126 110.164 22.8766C109.176 23.9153 108.682 25.2579 108.682 26.9046C108.682 28.5513 109.176 29.9066 110.164 30.9706C111.177 32.0093 112.469 32.5286 114.04 32.5286ZM128.683 36.3286V8.96861H133.547V36.3286H128.683ZM140.873 44.6886L145.243 35.0746H144.103L136.769 17.4806H142.051L147.333 30.7426L152.843 17.4806H158.011L146.041 44.6886H140.873Z" fill="var(--bs-emphasis-color)"/>
+                        <rect x="0.00976562" y="0.00244141" width="34.5875" height="47.9949" rx="8" fill="var(--bs-emphasis-color)"/>
+                        <circle cx="17.3039" cy="38.6442" r="3.78729" fill="var(--bs-body-bg)"/>
+                    </svg>
+                </div>
+
+                <div class="px-5 py-3 text-center" data-aos-delay="200" data-aos="fade" data-aos-duration="3000">
+                    <svg class="img-fuild" viewBox="0 0 239 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M84.8613 43.956C82.9106 43.956 81.188 43.6267 79.6933 42.968C78.1986 42.284 77.0206 41.3213 76.1593 40.08C75.298 38.8133 74.8546 37.2807 74.8293 35.482H79.9593C80.01 36.7233 80.4533 37.7747 81.2893 38.636C82.1506 39.472 83.3286 39.89 84.8233 39.89C86.1153 39.89 87.1413 39.586 87.9013 38.978C88.6613 38.3447 89.0413 37.5087 89.0413 36.47C89.0413 35.3807 88.6993 34.532 88.0153 33.924C87.3566 33.316 86.47 32.822 85.3553 32.442C84.2406 32.062 83.05 31.6567 81.7833 31.226C79.7313 30.5167 78.1606 29.6047 77.0713 28.49C76.0073 27.3753 75.4753 25.8933 75.4753 24.044C75.45 22.4733 75.8173 21.1307 76.5773 20.016C77.3626 18.876 78.4266 18.002 79.7693 17.394C81.112 16.7607 82.6573 16.444 84.4053 16.444C86.1786 16.444 87.7366 16.7607 89.0793 17.394C90.4473 18.0273 91.5113 18.914 92.2713 20.054C93.0566 21.194 93.4746 22.5493 93.5253 24.12H88.3193C88.294 23.1827 87.9266 22.3593 87.2173 21.65C86.5333 20.9153 85.5706 20.548 84.3293 20.548C83.2653 20.5227 82.366 20.7887 81.6313 21.346C80.922 21.878 80.5673 22.6633 80.5673 23.702C80.5673 24.5887 80.846 25.298 81.4033 25.83C81.9606 26.3367 82.7206 26.7673 83.6833 27.122C84.646 27.4767 85.748 27.8567 86.9893 28.262C88.3066 28.718 89.51 29.25 90.5993 29.858C91.6886 30.466 92.5626 31.2767 93.2213 32.29C93.88 33.278 94.2093 34.5573 94.2093 36.128C94.2093 37.5213 93.8546 38.8133 93.1453 40.004C92.436 41.1947 91.3846 42.1573 89.9913 42.892C88.598 43.6013 86.888 43.956 84.8613 43.956ZM107.383 43.956C105.559 43.956 103.912 43.538 102.443 42.702C100.999 41.866 99.8465 40.7133 98.9851 39.244C98.1491 37.7493 97.7311 36.0267 97.7311 34.076C97.7311 32.1253 98.1618 30.4153 99.0231 28.946C99.8845 27.4513 101.037 26.286 102.481 25.45C103.95 24.614 105.597 24.196 107.421 24.196C109.22 24.196 110.841 24.614 112.285 25.45C113.754 26.286 114.907 27.4513 115.743 28.946C116.604 30.4153 117.035 32.1253 117.035 34.076C117.035 36.0267 116.604 37.7493 115.743 39.244C114.907 40.7133 113.754 41.866 112.285 42.702C110.816 43.538 109.182 43.956 107.383 43.956ZM107.383 39.738C108.65 39.738 109.752 39.2693 110.689 38.332C111.626 37.3693 112.095 35.9507 112.095 34.076C112.095 32.2013 111.626 30.7953 110.689 29.858C109.752 28.8953 108.662 28.414 107.421 28.414C106.129 28.414 105.014 28.8953 104.077 29.858C103.165 30.7953 102.709 32.2013 102.709 34.076C102.709 35.9507 103.165 37.3693 104.077 38.332C105.014 39.2693 106.116 39.738 107.383 39.738ZM122.258 43.5V28.718H119.674V24.652H122.258V22.448C122.258 20.168 122.828 18.5467 123.968 17.584C125.133 16.6213 126.704 16.14 128.68 16.14H130.77V20.282H129.44C128.604 20.282 128.009 20.4467 127.654 20.776C127.299 21.1053 127.122 21.6627 127.122 22.448V24.652H131.188V28.718H127.122V43.5H122.258ZM143.438 43.5C141.462 43.5 139.879 43.0187 138.688 42.056C137.498 41.0933 136.902 39.3833 136.902 36.926V28.718H133.672V24.652H136.902L137.472 19.598H141.766V24.652H146.858V28.718H141.766V36.964C141.766 37.876 141.956 38.5093 142.336 38.864C142.742 39.1933 143.426 39.358 144.388 39.358H146.744V43.5H143.438ZM154.72 43.5L149.21 24.652H154.036L157.304 38.218L161.104 24.652H166.5L170.3 38.218L173.606 24.652H178.432L172.884 43.5H167.83L163.802 29.402L159.774 43.5H154.72ZM187.034 43.956C185.413 43.956 184.083 43.7027 183.044 43.196C182.006 42.664 181.233 41.9673 180.726 41.106C180.22 40.2447 179.966 39.2947 179.966 38.256C179.966 36.508 180.65 35.0893 182.018 34C183.386 32.9107 185.438 32.366 188.174 32.366H192.962V31.91C192.962 30.618 192.595 29.668 191.86 29.06C191.126 28.452 190.214 28.148 189.124 28.148C188.136 28.148 187.275 28.3887 186.54 28.87C185.806 29.326 185.35 30.01 185.172 30.922H180.422C180.549 29.554 181.005 28.3633 181.79 27.35C182.601 26.3367 183.64 25.564 184.906 25.032C186.173 24.4747 187.592 24.196 189.162 24.196C191.848 24.196 193.963 24.8673 195.508 26.21C197.054 27.5527 197.826 29.4527 197.826 31.91V43.5H193.684L193.228 40.46C192.671 41.4733 191.886 42.3093 190.872 42.968C189.884 43.6267 188.605 43.956 187.034 43.956ZM188.136 40.156C189.53 40.156 190.606 39.7 191.366 38.788C192.152 37.876 192.646 36.7487 192.848 35.406H188.706C187.414 35.406 186.49 35.6467 185.932 36.128C185.375 36.584 185.096 37.154 185.096 37.838C185.096 38.5727 185.375 39.1427 185.932 39.548C186.49 39.9533 187.224 40.156 188.136 40.156ZM202.468 43.5V24.652H206.8L207.256 28.186C207.94 26.97 208.865 26.0073 210.03 25.298C211.221 24.5633 212.614 24.196 214.21 24.196V29.326H212.842C211.778 29.326 210.828 29.4907 209.992 29.82C209.156 30.1493 208.497 30.7193 208.016 31.53C207.56 32.3407 207.332 33.468 207.332 34.912V43.5H202.468ZM226.358 43.956C224.458 43.956 222.774 43.5507 221.304 42.74C219.835 41.9293 218.682 40.7893 217.846 39.32C217.01 37.8507 216.592 36.1533 216.592 34.228C216.592 32.2773 216.998 30.542 217.808 29.022C218.644 27.502 219.784 26.324 221.228 25.488C222.698 24.6267 224.42 24.196 226.396 24.196C228.246 24.196 229.88 24.6013 231.298 25.412C232.717 26.2227 233.819 27.3373 234.604 28.756C235.415 30.1493 235.82 31.7073 235.82 33.43C235.82 33.7087 235.808 34 235.782 34.304C235.782 34.608 235.77 34.9247 235.744 35.254H221.418C221.52 36.7233 222.026 37.876 222.938 38.712C223.876 39.548 225.003 39.966 226.32 39.966C227.308 39.966 228.132 39.7507 228.79 39.32C229.474 38.864 229.981 38.2813 230.31 37.572H235.25C234.896 38.7627 234.3 39.852 233.464 40.84C232.654 41.8027 231.64 42.5627 230.424 43.12C229.234 43.6773 227.878 43.956 226.358 43.956ZM226.396 28.148C225.206 28.148 224.154 28.49 223.242 29.174C222.33 29.8327 221.748 30.846 221.494 32.214H230.88C230.804 30.9727 230.348 29.9847 229.512 29.25C228.676 28.5153 227.638 28.148 226.396 28.148Z" fill="var(--bs-emphasis-color)"/>
+                        <rect x="11.9883" y="11.9873" width="38.0244" height="38.0244" rx="8" fill="var(--bs-emphasis-color)"/>
+                        <rect x="19.7734" y="0.804199" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                        <rect x="28.0996" y="0.804199" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                        <rect x="36.4277" y="0.804199" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                        <rect x="0.804688" y="42.228" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 0.804688 42.228)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="0.804688" y="33.9009" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 0.804688 33.9009)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="0.804688" y="25.5747" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 0.804688 25.5747)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="52.25" y="42.228" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 52.25 42.228)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="52.25" y="33.9009" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 52.25 33.9009)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="52.25" y="25.5747" width="5.80258" height="8.94691" rx="2.90129" transform="rotate(-90 52.25 25.5747)" fill="var(--bs-emphasis-color)"/>
+                        <rect x="19.7734" y="52.249" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                        <rect x="28.0996" y="52.249" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                        <rect x="36.4277" y="52.249" width="5.80258" height="8.94691" rx="2.90129" fill="var(--bs-emphasis-color)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>  
+    </div>  
+
+
+    <!-- Projects -->
+    <div id="projects" class="overflow-hidden py-7 py-sm-8 py-xl-9 bg-body-tertiary">
+        <div class="container">
+            <div class="mb-6">
+                <div class="max-w-xl">
+                    <h2 class="m-0 mt-2 fw-bold tracking-tight text-body-emphasis text-4xl">
+                        Projects
+                    </h2>
+                    <p class="m-0 mt-4 text-lg leading-8 text-body-secondary">
+                        Some of the projects that I have done before.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row gy-5 gx-sm-5 row-cols-1 row-cols-sm-2">
+                <div class="col" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                    <div class="position-relative">
+                        <img src="./assets/img/ui/ui1.jpg" 
+                             class="img-fluid rounded-4" 
+                             alt="tempalte" loading="lazy">
+                        <a href="javascript:;" class="mt-3 d-block text-xl fw-medium tracking-tight text-decoration-none text-body-tertiary text-body-emphasis-hover stretched-link">
+                            UI/UX Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                    <div class="position-relative">
+                        <img src="./assets/img/ui/ui2.jpg" 
+                             class="img-fluid rounded-4" 
+                             alt="tempalte" loading="lazy">
+                        <a href="javascript:;" class="mt-3 d-block text-xl fw-medium tracking-tight text-decoration-none text-body-tertiary text-body-emphasis-hover stretched-link">
+                            UI/UX Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                    <div class="position-relative">
+                        <img src="./assets/img/ui/ui3.jpg" 
+                             class="img-fluid rounded-4" 
+                             alt="tempalte" loading="lazy">
+                        <a href="javascript:;" class="mt-3 d-block text-xl fw-medium tracking-tight text-decoration-none text-body-tertiary text-body-emphasis-hover stretched-link">
+                            UI/UX Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                    <div class="position-relative">
+                        <img src="./assets/img/ui/ui4.jpg" 
+                             class="img-fluid rounded-4" 
+                             alt="tempalte" loading="lazy">
+                        <a href="javascript:;" class="mt-3 d-block text-xl fw-medium tracking-tight text-decoration-none text-body-tertiary text-body-emphasis-hover stretched-link">
+                            UI/UX Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-5 d-flex align-items-center justify-content-center column-gap-3">
+                <a href="javascript:;" class="btn btn-lg btn-primary text-white text-sm fw-semibold">
+                    Show more
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- services -->
+    <div id="services" class="overflow-hidden py-7 py-sm-8 py-xl-9">
+        <div class="container">
+            <div>
+                <div class="mx-auto max-w-2xl">
+                    <h2 class="text-primary-emphasis fw-semibold text-base leading-7 m-0 text-start text-lg-center">
+                        My services
+                    </h2>
+                    <p class="text-4xl text-body-emphasis tracking-tight fw-bold m-0 mt-2 text-start text-lg-center">
+                        Elevate Your Online Presence with me
+                    </p>
+                </div>
+                <p class="m-0 mt-4 text-lg leading-8 text-body-secondary mx-auto max-w-2xl text-start text-lg-center">
+                    Crafting User-Centric Websites and Applications for Seamless Digital Experiences
+                </p>
+            </div>
+
+            <div class="mt-7">
+                <div class="max-w-4xl mx-auto">
+                    <div class="row gy-5 gx-lg-5 row-cols-1 row-cols-lg-2">
+                        <div class="col d-flex align-items-start" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                            <div class="rounded-3 bg-primary d-inline-flex align-items-center justify-content-center flex-shrink-0 me-4"
+                                style="width: 2.5rem; height: 2.5rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" class="text-white" width="1.5rem" height="1.5rem" fill="currentColor" viewBox="0 0 24 24"><path d="M14.414 16.498c-.391 0-.794-.052-1.21-.155a.747.747 0 0 1-.547-.547c-.426-1.717.023-3.206 1.374-4.553 1.387-1.387 2.93-2.057 5.157-2.24a.748.748 0 0 1 .809.809c-.183 2.228-.853 3.771-2.24 5.158-1.02 1.022-2.122 1.528-3.343 1.528zm-.389-1.523c.994.121 1.814-.208 2.67-1.064.947-.947 1.457-1.92 1.693-3.299-1.379.236-2.352.746-3.298 1.692-.857.855-1.19 1.675-1.065 2.671z"/><path d="M11.75 18a.75.75 0 0 1-.53-1.281l3.5-3.5a.75.75 0 1 1 1.061 1.061l-3.5 3.5a.748.748 0 0 1-.531.22zM9.28 20H5.75C4.785 20 4 19.215 4 18.25v-8.5C4 8.785 4.785 8 5.75 8h5.5c.903 0 1.667.708 1.738 1.611a.75.75 0 0 1-.689.806.76.76 0 0 1-.807-.689.252.252 0 0 0-.242-.228h-5.5a.253.253 0 0 0-.25.25v8.5c0 .136.114.25.25.25h3.53a.75.75 0 0 1 0 1.5z"/><path d="M21.25 23H2.75A2.752 2.752 0 0 1 0 20.25V3.75A2.752 2.752 0 0 1 2.75 1h18.5A2.752 2.752 0 0 1 24 3.75v16.5A2.752 2.752 0 0 1 21.25 23zM2.75 2.5c-.689 0-1.25.561-1.25 1.25v16.5c0 .689.561 1.25 1.25 1.25h18.5c.689 0 1.25-.561 1.25-1.25V3.75c0-.689-.561-1.25-1.25-1.25H2.75z"/><path d="M23.25 6H.75a.75.75 0 0 1 0-1.5h22.5a.75.75 0 0 1 0 1.5z"/></svg>
+                            </div>
+
+                            <div>
+                                <h3 class="m-0 text-body-emphasis text-base fw-semibold leading-7">
+                                    Website Design and Development
+                                </h3>
+                                <p class="m-0 mt-2 text-base text-body-secondary leading-7 max-w-lg">
+                                    Custom website design and development tailored to your brand and business needs.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col d-flex align-items-start" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                            <div class="rounded-3 bg-primary d-inline-flex align-items-center justify-content-center flex-shrink-0 me-4"
+                                style="width: 2.5rem; height: 2.5rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" class="text-white" width="1.5rem" height="1.5rem" fill="currentColor" viewBox="0 0 24 24"><path d="M23.25 24H.75a.75.75 0 0 1 0-1.5h22.5a.75.75 0 0 1 0 1.5z"/><path d="M6.25 24h-4.5a.75.75 0 0 1-.75-.75v-5c0-.689.561-1.25 1.25-1.25h3.5c.689 0 1.25.561 1.25 1.25v5a.75.75 0 0 1-.75.75zM2.5 22.5h3v-4h-3v4zM14.25 24h-4.5a.75.75 0 0 1-.75-.75v-11c0-.689.561-1.25 1.25-1.25h3.5c.689 0 1.25.561 1.25 1.25v11a.75.75 0 0 1-.75.75zm-3.75-1.5h3v-10h-3v10zM22.25 24h-4.5a.75.75 0 0 1-.75-.75v-9c0-.689.561-1.25 1.25-1.25h3.5c.689 0 1.25.561 1.25 1.25v9a.75.75 0 0 1-.75.75zm-3.75-1.5h3v-8h-3v8zM2.75 11a.751.751 0 0 1-.516-1.294l4.75-4.5a.743.743 0 0 1 .649-.193l7.863 1.43L20.72 1.22a.75.75 0 1 1 1.061 1.061l-5.5 5.5a.751.751 0 0 1-.664.208L7.74 6.556l-4.475 4.239A.744.744 0 0 1 2.75 11z"/><path d="M21.25 6a.75.75 0 0 1-.75-.75V2.5h-2.75a.75.75 0 0 1 0-1.5h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-.75.75z"/></svg>
+                            </div>
+
+                            <div>
+                                <h3 class="m-0 text-body-emphasis text-base fw-semibold leading-7">
+                                    User Research and Analysis
+                                </h3>
+                                <p class="m-0 mt-2 text-base text-body-secondary leading-7 max-w-lg">
+                                    Conduct user research to understand your target audience, their needs, and behaviors.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col d-flex align-items-start" data-aos-delay="100" data-aos="fade" data-aos-duration="3000">
+                            <div class="rounded-3 bg-primary d-inline-flex align-items-center justify-content-center flex-shrink-0 me-4"
+                                style="width: 2.5rem; height: 2.5rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" class="text-white" width="1.5rem" height="1.5rem" fill="currentColor" viewBox="0 0 24 24"><path d="M3.79 17.55a.75.75 0 0 1-.53-1.281l1.729-1.729c.709-.709 1.942-.709 2.651 0a.75.75 0 1 1-1.061 1.061.37.37 0 0 0-.53 0L4.32 17.33a.744.744 0 0 1-.53.22z"/><path d="M8.71 20H4.75C3.785 20 3 19.215 3 18.25v-8.5C3 8.785 3.785 8 4.75 8h6.5c.965 0 1.75.785 1.75 1.75v.5a.75.75 0 0 1-1.5 0v-.5a.25.25 0 0 0-.25-.25h-6.5a.253.253 0 0 0-.25.25v8.5c0 .136.114.25.25.25h3.96a.75.75 0 0 1 0 1.5z"/><path d="M8.25 23h-5.5A2.752 2.752 0 0 1 0 20.25V3.75A2.752 2.752 0 0 1 2.75 1h18.5A2.752 2.752 0 0 1 24 3.75v8.5a.75.75 0 0 1-1.5 0v-8.5c0-.689-.561-1.25-1.25-1.25H2.75c-.689 0-1.25.561-1.25 1.25v16.5c0 .689.561 1.25 1.25 1.25h5.5a.75.75 0 0 1 0 1.5z"/><path d="M23.25 6H.75a.75.75 0 0 1 0-1.5h22.5a.75.75 0 0 1 0 1.5zM15.025 20.343a.744.744 0 0 1-.53-.22l-4.542-4.542a1.685 1.685 0 0 1 .002-2.393 1.696 1.696 0 0 1 2.392-.001l2.665 2.665a.75.75 0 1 1-1.061 1.061l-2.664-2.664a.19.19 0 0 0-.272.001.188.188 0 0 0-.001.272l4.542 4.542a.75.75 0 0 1-.531 1.279z"/><path d="M15.591 18.242a.744.744 0 0 1-.53-.22l-1.109-1.11a1.685 1.685 0 0 1 0-2.393 1.695 1.695 0 0 1 2.394-.001l.444.444a.75.75 0 1 1-1.061 1.061l-.444-.444a.19.19 0 0 0-.272.001.194.194 0 0 0-.058.137.194.194 0 0 0 .057.135l1.11 1.111a.75.75 0 0 1-.531 1.279z"/><path d="M17.368 17.353a.744.744 0 0 1-.53-.22l-1.109-1.11a1.678 1.678 0 0 1-.496-1.197c0-.451.176-.876.495-1.195a1.682 1.682 0 0 1 1.197-.497h.001c.452 0 .878.177 1.197.497l.887.887a.75.75 0 1 1-1.061 1.061l-.888-.888c-.065-.065-.208-.063-.273.001-.062.062-.063.207 0 .271l1.11 1.111a.75.75 0 0 1-.53 1.279z"/><path d="M22.478 17.128a.744.744 0 0 1-.53-.22l-2.664-2.664a.192.192 0 0 0-.273.001.19.19 0 0 0 0 .271l.666.666a.75.75 0 1 1-1.061 1.061l-.666-.666a1.694 1.694 0 0 1 2.395-2.394l2.664 2.664a.75.75 0 0 1-.531 1.281z"/><path d="M18.736 23.995c-1 0-2.151-.313-3.471-.939-1.37-.651-2.02-.623-2.448-.611-.378.017-.856.033-1.312-.421-.449-.452-.602-1.349.444-2.395.899-.899 2.229-.919 3.186-.778a.75.75 0 0 1-.219 1.485c-.503-.074-1.424-.128-1.906.354a2.301 2.301 0 0 0-.224.255c.54-.018 1.445-.042 3.124.756 2.797 1.329 3.896.715 4.482.141l.885-.885c1.091-1.09 1.86-2.857.456-4.262l-2.45-2.45a.192.192 0 0 0-.273.001c-.063.063-.064.207 0 .271a.75.75 0 1 1-1.061 1.061 1.694 1.694 0 0 1 2.395-2.394l2.441 2.441c1.781 1.781 1.6 4.345-.442 6.388l-.894.893c-.738.727-1.637 1.089-2.713 1.089z"/></svg>
+                            </div>
+
+                            <div>
+                                <h3 class="m-0 text-body-emphasis text-base fw-semibold leading-7">
+                                    UI/UX Design
+                                </h3>
+                                <p class="m-0 mt-2 text-base text-body-secondary leading-7 max-w-lg">
+                                    Design user interfaces (UI) that are visually appealing and in line with your brand identity.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col d-flex align-items-start" data-aos-delay="150" data-aos="fade" data-aos-duration="3000">
+                            <div class="rounded-3 bg-primary d-inline-flex align-items-center justify-content-center flex-shrink-0 me-4"
+                                style="width: 2.5rem; height: 2.5rem;">
+                                <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" class="text-white" width="1.5rem" height="1.5rem" fill="currentColor" viewBox="0 0 24 24"><path d="M16.81 13H4.75a.75.75 0 0 1-.75-.75v-4.5A.75.75 0 0 1 4.75 7h14.5a.75.75 0 0 1 .75.75V10a.75.75 0 0 1-1.5 0V8.5h-13v3h11.31a.75.75 0 0 1 0 1.5zM13.82 15.99H4.8a.75.75 0 0 1 0-1.5h9.02a.75.75 0 0 1 0 1.5zM10.84 18.99H4.8a.75.75 0 0 1 0-1.5h6.04a.75.75 0 0 1 0 1.5zM12.527 24a.748.748 0 0 1-.738-.881l.53-3.005a.76.76 0 0 1 .208-.4l7.425-7.424c.316-.316.651-.513.996-.585.477-.1.939.045 1.302.409l1.237 1.237a1.753 1.753 0 0 1 0 2.475l-7.424 7.425a.746.746 0 0 1-.4.208l-3.005.53a.827.827 0 0 1-.131.011zm3.006-1.28h.01-.01zm-1.778-2.112-.303 1.717 1.717-.303 7.257-7.258a.252.252 0 0 0 0-.354l-1.228-1.228c-.01.019-.085.067-.186.167l-7.257 7.259z"/><path d="M9.83 22H2.75A2.752 2.752 0 0 1 0 19.25V2.75A2.752 2.752 0 0 1 2.75 0h18.5A2.752 2.752 0 0 1 24 2.75v7.29a.75.75 0 0 1-1.5 0V2.75c0-.689-.561-1.25-1.25-1.25H2.75c-.689 0-1.25.561-1.25 1.25v16.5c0 .689.561 1.25 1.25 1.25h7.08a.75.75 0 0 1 0 1.5z"/><path d="M23.25 5H.75a.75.75 0 0 1 0-1.5h22.5a.75.75 0 0 1 0 1.5z"/></svg>
+                            </div>
+
+                            <div>
+                                <h3 class="m-0 text-body-emphasis text-base fw-semibold leading-7">
+                                    Front-End Development
+                                </h3>
+                                <p class="m-0 mt-2 text-base text-body-secondary leading-7 max-w-lg">
+                                    Ensure cross-browser compatibility and accessibility standards are met.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FAQs -->
+    <div class="overflow-hidden py-7 py-sm-8 py-xl-9 bg-body-tertiary">
+        <div class="container">
+            <div class="row gy-5 g-sm-5">
+                <div class="col-12 col-lg-5">
+                    <h2 class="text-body-emphasis tracking-tight leading-10 fw-bold text-2xl m-0">
+                        Frequently asked questions
+                    </h2>
+                    <p class="text-body-secondary leading-7 text-base m-0 mt-3">
+                        Can’t find the answer you’re looking for? Reach out to me
+                        <a href="javascript:;" class="fw-semibold text-decoration-none">
+                            by sending an email
+                        </a>
+                        .
+                    </p>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <dl class="m-0">
+                        <div data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                            <dt class="text-body-emphasis leading-7 fw-semibold text-base">
+                                What is the role of a UX/UI Designer?
+                            </dt>
+                            <dd class="text-body-secondary leading-7 text-base m-0 mt-2">
+                                A UX/UI Designer focuses on creating engaging user experiences and interfaces. They ensure that the product is intuitive, accessible, and aesthetically pleasing.
+                            </dd>
+                        </div>
+
+                        <div class="mt-4 pt-3" data-aos-delay="50" data-aos="fade" data-aos-duration="3000">
+                            <dt class="text-body-emphasis leading-7 fw-semibold text-base">
+                                What skills are essential for a UX/UI Designer?
+                            </dt>
+                            <dd class="text-body-secondary leading-7 text-base m-0 mt-2">
+                                Essential skills include wireframing, prototyping, user research, information architecture, and UX writing. Familiarity with design tools like Sketch and InVision is also important.
+                            </dd>
+                        </div>
+
+                        <div class="mt-4 pt-3" data-aos-delay="100" data-aos="fade" data-aos-duration="3000">
+                            <dt class="text-body-emphasis leading-7 fw-semibold text-base">
+                                What does a Web Developer do? 
+                            </dt>
+                            <dd class="text-body-secondary leading-7 text-base m-0 mt-2">
+                                A Web Developer is responsible for coding the structure of a website, ensuring its functionality and performance. They work on the server side, client side, or both.
+                            </dd>
+                        </div>
+
+                        <div class="mt-4 pt-3" data-aos-delay="150" data-aos="fade" data-aos-duration="3000">
+                            <dt class="text-body-emphasis leading-7 fw-semibold text-base">
+                                What are the types of Web Developers?
+                            </dt>
+                            <dd class="text-body-secondary leading-7 text-base m-0 mt-2">
+                                There are three main types: Front-end Developers, Back-end Developers, and Full Stack Developers, each focusing on different aspects of web development.
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Contact us -->
+    <div id="contact-me" class="overflow-hidden py-7 py-sm-8 py-xl-9">
+        <div class="container">
+            <div class="row gy-5 gx-sm-5 align-items-center">
+                <div class="col-12 col-lg-5" data-aos-delay="0" data-aos="fade" data-aos-duration="3000">
+                    <div>
+                        <h2 class="m-0 fw-bold tracking-tight text-3xl text-body-emphasis">
+                            Get in touch
+                        </h2>
+                        <p class="m-0 mt-3 leading-7 ">
+                            Have any questions or need assistance? Contact me today!
+                        </p>
+                    </div>
+
+                    <div class="max-w-2xl mt-5">
+                        <form class="row g-4 needs-validation" id="myForm" novalidate>
+                            <div class="col-md-6">
+                                <label for="nameForm" class="form-label text-sm">
+                                    Full name
+                                    <span class="text-danger-emphasis">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-sm" name="nameForm" id="nameForm" required>
+                                <div class="invalid-feedback text-xs">
+                                    Please enter your full name.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="emailForm" class="form-label text-sm">
+                                    Email address
+                                    <span class="text-danger-emphasis">*</span>
+                                </label>
+                                <input type="email" class="form-control form-control-sm" name="emailForm" id="emailForm" required>
+                                <div class="invalid-feedback text-xs">
+                                    Please enter your email address.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="phoneForm" class="form-label text-sm">
+                                    Phone number
+                                    <span class="text-danger-emphasis">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-sm" name="phoneForm" id="phoneForm" required>
+                                <div class="invalid-feedback text-xs">
+                                    Please enter your phone number.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="subjectForm" class="form-label text-sm">
+                                    Subject
+                                    <span class="text-danger-emphasis">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-sm" name="subjectForm" id="subjectForm" required>
+                                <div class="invalid-feedback text-xs">
+                                    Please enter a subject for your message.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="messageForm" class="form-label text-sm">
+                                    Your message
+                                    <span class="text-danger-emphasis">*</span>
+                                </label>
+                                <textarea class="form-control form-control-sm" name="messageForm" id="messageForm" rows="3" required></textarea>
+                                <div class="invalid-feedback text-xs">
+                                    Please enter a message.
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="gridCheck" required>
+                                    <label class="form-check-label text-sm" for="gridCheck">
+                                        I agree to the terms &amp; conditions and privacy policy
+                                        <span class="text-danger-emphasis">*</span>
+                                    </label>
+                                    <div class="invalid-feedback text-xs">
+                                        Please agree to the terms &amp; conditions and privacy policy.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-sm btn-primary text-white w-100" id="sendMessage">
+                                    Send Message
+                                </button>
+                            </div>
+
+                            <!-- Alert message  -->
+                            <div class="col-12" id="yourMessageIsSent"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-12 d-xl-block col-xl-7" data-aos="fade-left" data-aos-duration="3000">
+                    <div class="h-100 position-relative py-7 py-sm-10">
+                        <div class="position-absolute top-0 end-0 bottom-0 start-0 z-n1 rounded-4">
+                            <img src="./assets/img/team/t1.jpg" style="filter: grayscale(100%);" class="w-100 h-100 rounded-4 object-fit-cover" loading="lazy" alt="Image description">
+                        </div>
+
+                        <div class="bg-black bg-opacity-75 position-absolute top-0 end-0 bottom-0 start-0 z-n1 rounded-4">
+                        </div>
+
+                        <div class="h-100">
+                            <div class="row h-100 justify-content-center align-items-center">
+                                <div class="col-10 col-xl-8 text-white">
+                                    <h2 class="m-0 fw-extrabold text-4xl tracking-tight">
+                                        The Passion Inc.
+                                    </h2>
+
+                                    <figure class="m-0">
+                                        <blockquote class="blockquote">
+                                            <svg class="bi bi-quote text-white text-opacity-50 ms-n2 rtl-flip" xmlns="http://www.w3.org/2000/svg" width="2.5rem" height="2.5rem" fill="currentColor" viewBox="0 0 16 16">
+                                                <path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"/>
+                                            </svg>
+
+                                            <p class="fst-italic text-base leading-7 text-white text-opacity-75">
+                                                I cannot express enough how thrilled I am with the outstanding work delivered by the Ethan. his expertise in UX/UI design and web development has transformed our online presence into something truly exceptional.
+                                            </p>
+                                        </blockquote>
+
+                                        <figcaption>
+                                            <img src="./assets/img/small-team/st1.jpg" style="filter: grayscale(100%);" height="40" width="40"
+                                                class="rounded-circle object-fit-cover" loading="lazy" alt="Testimonial author's image">
+
+                                            <span class="ps-2 fw-bold text-white text-opacity-75">
+                                                Emma Johnson
+                                            </span>
+
+                                            <svg class="bi bi-dot text-white text-opacity-50" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+                                            </svg>
+
+                                            <cite title="CEO, The Passion Inc." class="ps-1 small text-white text-opacity-50">CEO, The Passion Inc.</cite>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <hr class="my-2 text-body-emphasis opacity-10">
+    </div>
+
+    <footer class="container py-4">
+        <div class="d-flex flex-column flex-md-row gap-4 justify-content-md-between align-items-md-center">
+            <p class="text-body-tertiary text-xs leading-5 mb-0">
+                © 
+                <span class="current-year"></span>
+                Your Company, Inc. All rights reserved.
+            </p>
+
+            <div class="order-first order-md-last">
+                <!-- intagram icon -->
+                <a href="javascript:;"
+                    class="btn bg-body-secondary text-body social my-2 p-2 me-3 rounded-circle"
+                    >
+                    <span class="d-flex justify-content-center align-items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+                          </svg>
+                    </span>
+                </a>
+
+                <!-- linkedIn icon -->
+                <a href="javascript:;"
+                    class="btn bg-body-secondary text-body social my-2 p-2 me-3 rounded-circle"
+                    >
+                    <span class="d-flex justify-content-center align-items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 448 512">
+                            <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- github icon -->
+                <a href="javascript:;"
+                    class="btn bg-body-secondary text-body social my-2 p-2 me-3 rounded-circle"
+                    >
+                    <span class="d-flex justify-content-center align-items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 496 512">
+                            <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- X icon -->
+                <a href="javascript:;"
+                    class="btn bg-body-secondary text-body social my-2 p-2 rounded-circle"
+                    >
+                    <span class="d-flex justify-content-center align-items-center">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <g>
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                            </g>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to top button -->
+    <button type="button" class="btn btn-primary btn-back-to-top rounded-circle justify-content-center align-items-center p-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
+        </svg>
+    </button>
+
+
+
+    <!-- Bootstrap JavaScript: Bundle with Popper -->
+    <script src="./assets/libraries/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/libraries/aos/aos.js"></script>
+    <script src="./assets/js/scripts.js"></script>
+    <script src="./assets/php/contact/script.js"></script>
+
+
+</body>
+</html>

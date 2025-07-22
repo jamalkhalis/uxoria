@@ -1,0 +1,1647 @@
+
+//  ----------------------------------------------
+//  -----      For theme color soft map      -----
+//  ----------------------------------------------
+
+$theme-colors-soft: (
+    "primary":    $brand-950,
+    "secondary":  $gray-900,
+    "success":    $green-950,
+    "info":       $cyan-950,
+    "warning":    $yellow-950,
+    "danger":     $red-950,
+    "light":      $gray-800,
+    "dark":       $gray-200
+);
+
+
+
+
+//  ----------------------------------------------------
+//  -----      For theme backgrounds soft map      -----
+//  ----------------------------------------------------
+
+$theme-backgrounds-soft: (
+    "primary":    $brand-200,
+    "secondary":  $gray-200,
+    "success":    $green-200,
+    "info":       $cyan-200,
+    "warning":    $yellow-200,
+    "danger":     $red-200,
+    "light":      $gray-100,
+    "dark":       $gray-800
+);
+
+
+
+
+//  ---------------------------------------------------
+//  -----      For button-soft-variant mixin      -----
+//  ---------------------------------------------------
+
+@mixin button-soft-variant(
+    $color-value,
+    $background-value
+) {
+    --#{$prefix}btn-color: #{$color-value};
+    --#{$prefix}btn-bg: #{$background-value};
+    --#{$prefix}btn-border-color: #{$background-value};
+    --#{$prefix}btn-hover-color: #{$background-value};
+    --#{$prefix}btn-hover-bg: #{$color-value};
+    --#{$prefix}btn-hover-border-color: #{$color-value};
+    --#{$prefix}btn-focus-shadow-rgb: #{to-rgb(mix($color-value, $background-value, 15%))};
+    --#{$prefix}btn-active-color: #{$background-value};
+    --#{$prefix}btn-active-bg: #{$color-value};
+    --#{$prefix}btn-active-border-color: #{$color-value};
+    --#{$prefix}btn-active-shadow: #{$btn-active-box-shadow};
+    --#{$prefix}btn-disabled-color: #{$color-value};
+    --#{$prefix}btn-disabled-bg: #{$background-value};
+    --#{$prefix}btn-disabled-border-color: #{$background-value};  
+}
+
+
+
+
+//  -------------------------------------------------------------------------
+//  -----      Adding light and dark modes to some other variables      -----
+//  -------------------------------------------------------------------------
+
+:root,
+[data-bs-theme="light"] {
+
+    --#{$prefix}scrollbar-thumb-bg:                  #{$gray-500};
+    --#{$prefix}scrollbar-thumb-bg-hover:            #{$gray-600};
+    --#{$prefix}scrollbar-track-bg:                  #{$gray-200};
+
+    // Generate RGBs
+    --#{$prefix}primary-text-emphasis-rgb:           #{to-rgb($primary-text-emphasis)};
+
+    // For text-shadow
+    --#{$prefix}text-shadow-2xs: 0px 1px 0px rgba(#{to-rgb($gray-50)}, .25);
+    --#{$prefix}text-shadow-xs:  0px 1px 1px rgba(#{to-rgb($gray-50)}, .3);
+    --#{$prefix}text-shadow-sm:  0px 1px 0px rgba(#{to-rgb($gray-50)}, .15), 0px 1px 1px rgba(#{to-rgb($gray-50)}, .15), 0px 2px 2px rgba(#{to-rgb($gray-50)}, .15);
+    --#{$prefix}text-shadow-md:  0px 1px 1px rgba(#{to-rgb($gray-50)}, .3), 0px 1px 2px rgba(#{to-rgb($gray-50)}, .3), 0px 2px 4px rgba(#{to-rgb($gray-50)}, .3);
+    --#{$prefix}text-shadow-lg:  0px 1px 2px rgba(#{to-rgb($gray-50)}, .3), 0px 3px 2px rgba(#{to-rgb($gray-50)}, .3), 0px 4px 8px rgba(#{to-rgb($gray-50)}, .3);
+    --#{$prefix}text-shadow-none: none;
+
+    // For drop-shadow
+    --#{$prefix}drop-shadow-xs: 0 1px 1px rgba(#{to-rgb($gray-950)}, 0.15);
+    --#{$prefix}drop-shadow-sm: 0 1px 2px rgba(#{to-rgb($gray-950)}, 0.2);
+    --#{$prefix}drop-shadow-md: 0 3px 3px rgba(#{to-rgb($gray-950)}, 0.15);
+    --#{$prefix}drop-shadow-lg: 0 4px 4px rgba(#{to-rgb($gray-950)}, 0.2);
+    --#{$prefix}drop-shadow-xl: 0 9px 7px rgba(#{to-rgb($gray-950)}, 0.15);
+    --#{$prefix}drop-shadow-2xl: 0 25px 25px rgba(#{to-rgb($gray-950)}, 0.2);
+    --#{$prefix}drop-shadow-none: 0 0 #0000;
+
+
+    // We use @each to iterate over the $theme-colors-soft map
+    @each $color, $color-value in $theme-colors-soft {
+        $background-value: map-get($theme-backgrounds-soft, $color);
+        .btn-soft-#{$color} {
+            @include button-soft-variant($color-value, $background-value);
+        }
+    }
+}
+
+@if $enable-dark-mode {
+    @include color-mode(dark, true) {
+
+        color-scheme: dark;
+
+        --#{$prefix}scrollbar-thumb-bg:                  #{$gray-500};
+        --#{$prefix}scrollbar-thumb-bg-hover:            #{$gray-400};
+        --#{$prefix}scrollbar-track-bg:                  #{$gray-800};
+
+        // Generate RGBs
+        --#{$prefix}primary-text-emphasis-rgb:           #{to-rgb($primary-text-emphasis-dark)};
+
+        // For text-shadow
+        --#{$prefix}text-shadow-2xs: 0px 1px 0px rgba(#{to-rgb($gray-950)}, .25);
+        --#{$prefix}text-shadow-xs:  0px 1px 1px rgba(#{to-rgb($gray-950)}, .3);
+        --#{$prefix}text-shadow-sm:  0px 1px 0px rgba(#{to-rgb($gray-950)}, .15), 0px 1px 1px rgba(#{to-rgb($gray-950)}, .15), 0px 2px 2px rgba(#{to-rgb($gray-950)}, .15);
+        --#{$prefix}text-shadow-md:  0px 1px 1px rgba(#{to-rgb($gray-950)}, .3), 0px 1px 2px rgba(#{to-rgb($gray-950)}, .3), 0px 2px 4px rgba(#{to-rgb($gray-950)}, .3);
+        --#{$prefix}text-shadow-lg:  0px 1px 2px rgba(#{to-rgb($gray-950)}, .3), 0px 3px 2px rgba(#{to-rgb($gray-950)}, .3), 0px 4px 8px rgba(#{to-rgb($gray-950)}, .3);
+        
+        // For drop-shadow
+        --#{$prefix}drop-shadow-xs: 0 1px 1px rgba(#{to-rgb($gray-50)}, 0.25);
+        --#{$prefix}drop-shadow-sm: 0 1px 2px rgba(#{to-rgb($gray-50)}, 0.3);
+        --#{$prefix}drop-shadow-md: 0 3px 3px rgba(#{to-rgb($gray-50)}, 0.25);
+        --#{$prefix}drop-shadow-lg: 0 4px 4px rgba(#{to-rgb($gray-50)}, 0.3);
+        --#{$prefix}drop-shadow-xl: 0 9px 7px rgba(#{to-rgb($gray-50)}, 0.25);
+        --#{$prefix}drop-shadow-2xl: 0 25px 25px rgba(#{to-rgb($gray-50)}, 0.3);
+
+        // For box-shadow
+        --#{$prefix}box-shadow:            0 .5rem 1rem rgba(#{to-rgb($gray-50)}, .2);
+        --#{$prefix}box-shadow-sm:         0 .125rem .25rem rgba(#{to-rgb($gray-50)}, .125);
+        --#{$prefix}box-shadow-lg:         0 1rem 3rem rgba(#{to-rgb($gray-50)}, .225);
+        --#{$prefix}box-shadow-inset:      inset 0 1px 2px rgba(#{to-rgb($gray-50)}, .125);
+
+
+        // We use @each to iterate over the $theme-backgrounds-soft map
+        @each $color, $color-value in $theme-backgrounds-soft {
+            $background-value: map-get($theme-colors-soft, $color);
+            .btn-soft-#{$color} {
+                @include button-soft-variant($color-value, $background-value);
+            }
+        }
+    }
+}
+
+
+
+
+//  --------------------------------------------------------------------
+//  -----      Changing the default scrollbar of the browsers      -----
+//  --------------------------------------------------------------------
+
+// Works on Firefox
+@-moz-document url-prefix() {
+    * {
+        scrollbar-width:      thin;
+        scrollbar-color:      var(--#{$prefix}scrollbar-thumb-bg) var(--#{$prefix}scrollbar-track-bg);
+    }
+}
+
+// Works on Chrome, Edge, Safari, and Opera
+*::-webkit-scrollbar {
+    background-color:      initial;
+    width:                 0.375rem;
+    height:                0.375rem;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color:      var(--#{$prefix}scrollbar-thumb-bg);
+    border-radius:         0.25rem;
+}
+
+*::-webkit-scrollbar-track {
+    background-color:      var(--#{$prefix}scrollbar-track-bg);
+    border-radius:         0.25rem;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    --#{$prefix}scrollbar-thumb-bg:      var(--#{$prefix}scrollbar-thumb-bg-hover);
+}
+
+
+
+
+//  ------------------------------
+//  -----      Dropdown      -----
+//  ------------------------------
+
+// Dropdown on hover
+@media (min-width: 1200px) {
+    .dropdown:hover > .dropdown-menu-hover {
+        display: block;
+        top: 100%;
+        margin-top: var(--#{$prefix}dropdown-spacer);
+    }
+}
+
+// Carret dropdown 
+.carret-dropdown-path {
+    stroke: var(--#{$prefix}dropdown-border-color);
+    stroke-width: 0.7px;
+    stroke-dasharray: 12.6;
+    stroke-dashoffset: 4.6;
+    stroke-linejoin: round;
+}
+
+// active-check for the button for changing color mode
+.active .active-check {
+    display: inline-block !important;
+}
+
+
+
+
+//  --------------------------------------
+//  -----      Hamburger helper      -----
+//  --------------------------------------
+
+.navbar-toggler,
+.navbar-toggler:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+
+
+
+//  ----------------------------------------
+//  -----      Some other classes      -----
+//  ----------------------------------------
+
+.mix-blend-multiply {
+    mix-blend-mode: multiply;
+}
+
+.ltr-display {
+    display: none !important;
+}
+
+.rtl-display {
+    display: none !important;
+}
+
+[dir="ltr"] .ltr-display {
+    display: inline !important;
+}
+
+[dir="rtl"] .rtl-display {
+    display: inline !important;
+}
+
+[dir="rtl"] .rtl-flip {
+    transform: scaleX(-1) !important;
+}
+
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+    transform: scaleX(-1);
+}
+
+.light-display {
+    display: none !important;
+}
+
+.dark-display {
+    display: none !important;
+}
+
+[data-bs-theme="light"] .light-display {
+    display: inline !important;
+}
+
+[data-bs-theme="dark"] .dark-display {
+    display: inline !important;
+}
+
+::selection {
+    color:            #{$component-active-color};
+    background:       #{$component-active-bg};
+}
+
+::-moz-selection {
+    color:            #{$component-active-color};
+    background:       #{$component-active-bg};
+}
+
+
+
+
+
+//  -------------------------------------------------------------------------------------
+//  -----                                                                           -----
+//  -----      The following classes are inspired by tailwindcss documentation      -----
+//  -----      Credit link: https://tailwindcss.com                                 -----
+//  -----                                                                           -----
+//  -------------------------------------------------------------------------------------
+
+
+
+
+//  ---------------------------------------------------------------------------
+//  -----      Utilities for controlling the font size of an element      -----
+//  ---------------------------------------------------------------------------
+
+$text-sizes: (
+    'xs': (0.75rem, 1rem),
+    'sm': (0.875rem, 1.25rem),
+    'base': (1rem, 1.5rem),
+    'lg': (1.125rem, 1.75rem),
+    'xl': (1.25rem, 1.75rem),
+    '2xl': (1.5rem, 2rem),
+    '3xl': (1.875rem, 2.25rem),
+    '4xl': (2.25rem, 2.5rem),
+    '5xl': (3rem, 1),
+    '6xl': (3.75rem, 1),
+    '7xl': (4.5rem, 1),
+    '8xl': (6rem, 1),
+    '9xl': (8rem, 1)
+);
+
+@mixin generate-text-classes($sizes) {
+    @each $key, $values in $sizes {
+        .text-#{$key} {
+            line-height: nth($values, 2);
+            @include rfs(nth($values, 1), font-size);
+        }
+    }
+}
+
+// Generate the Text Size Classes
+@include generate-text-classes($text-sizes);
+
+
+
+
+//  ---------------------------------------------------------------------------------------
+//  -----      Utilities for controlling the leading (line height) of an element      -----
+//  ---------------------------------------------------------------------------------------
+
+$line-height-values: (
+    3: .75rem,
+    4: 1rem,
+    5: 1.25rem,
+    6: 1.5rem,
+    7: 1.75rem,
+    8: 2rem,
+    9: 2.25rem,
+    10: 2.5rem,
+    none: 1,
+    tight: 1.25,
+    snug: 1.375,
+    normal: 1.5,
+    relaxed: 1.625,
+    loose: 2
+);
+
+@mixin generate-line-height-classes($values) {
+    @each $key, $value in $values {
+        .leading-#{$key} {
+            line-height: #{$value};
+        }
+    }
+}
+
+// Generate the Line Height Classes
+@include generate-line-height-classes($line-height-values);
+
+
+
+
+//  -------------------------------------------------------------------------------------------
+//  -----      Utilities for controlling the tracking (letter spacing) of an element      -----
+//  -------------------------------------------------------------------------------------------
+
+.tracking-tighter {
+    letter-spacing: -0.05em;
+}
+.tracking-tight {
+    letter-spacing: -0.025em;
+}
+.tracking-normal {
+    letter-spacing: 0em;
+}
+.tracking-wide {
+    letter-spacing: 0.025em;
+}
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+.tracking-widest {
+    letter-spacing: 0.1em;
+}
+
+
+
+
+//  --------------------------------------------------------------------------------------
+//  -----      Utilities for setting the maximum width and height of an element      -----
+//  --------------------------------------------------------------------------------------
+
+$max-width-height-values: (
+    '3xs': 16rem,
+    '2xs': 18rem,
+    'xs': 20rem,
+    'sm': 24rem,
+    'md': 28rem,
+    'lg': 32rem,
+    'xl': 36rem,
+    '2xl': 42rem,
+    '3xl': 48rem,
+    '4xl': 56rem,
+    '5xl': 64rem,
+    '6xl': 72rem,
+    '7xl': 80rem,
+    '8xl': 90rem
+);
+
+@mixin generate-max-width-height-classes($values) {
+    @each $key, $value in $values {
+        .max-w-#{$key} {
+            max-width: #{$value};
+        }
+
+        .max-h-#{$key} {
+            max-height: #{$value};
+        }
+    }
+}
+
+// Generate the Max Width and the Max Height Classes
+@include generate-max-width-height-classes($max-width-height-values);
+
+
+
+
+//  --------------------------------------------------------------------------------
+//  -----      Utilities for clamping text to a specific number of lines.      -----
+//  -----      Display 1, 2, 3, 4, 5, or 6 lines respectively below            -----
+//  --------------------------------------------------------------------------------
+
+$line-clamp-values: 1, 2, 3, 4, 5, 6;
+
+@mixin generate-line-clamp-classes($lines) {
+    @each $line in $lines {
+        .line-clamp-#{$line} {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: #{$line};
+        }
+    }
+}
+
+// Generate the Line Clamp Classes
+@include generate-line-clamp-classes($line-clamp-values);
+
+
+
+
+//  --------------------------------------------------------------------------------
+//  -----      Utilities for controlling how text wraps within an element      -----
+//  --------------------------------------------------------------------------------
+
+.text-balance {
+    text-wrap: balance !important;
+}
+
+.text-pretty {
+    text-wrap: pretty !important;
+}
+
+
+
+
+//  -----------------------------------------------------------
+//  -----      Define base filter with CSS variables      -----
+//  -----------------------------------------------------------
+
+.filter {
+    --#{$prefix}blur: ;
+    --#{$prefix}brightness: ;
+    --#{$prefix}contrast: ;
+    --#{$prefix}grayscale: ;
+    --#{$prefix}hue-rotate: ;
+    --#{$prefix}invert: ;
+    --#{$prefix}saturate: ;
+    --#{$prefix}sepia: ;
+    --#{$prefix}drop-shadow: ;
+
+    filter: var(--#{$prefix}blur) var(--#{$prefix}brightness) var(--#{$prefix}contrast) var(--#{$prefix}grayscale) var(--#{$prefix}hue-rotate) var(--#{$prefix}invert) var(--#{$prefix}saturate) var(--#{$prefix}sepia) var(--#{$prefix}drop-shadow);   
+}
+
+.filter-none, .filter-none-hover:hover {
+    filter: none;
+}
+
+
+
+
+//  -----------------------------------------------------------------------
+//  -----      Utilities for applying blur filters to an element      -----
+//  -----------------------------------------------------------------------
+
+$blur-values: (
+    xs: 4px,
+    sm: 8px,
+    md: 12px,
+    lg: 16px,
+    xl: 24px,
+    2xl: 40px,
+    3xl: 64px
+);
+
+@mixin generate-blur-classes($values) {
+    @each $key, $value in $values {
+        .blur-#{$key},
+        .blur-#{$key}-hover:hover {
+            --#{$prefix}blur: blur(#{$value});
+        }
+    }
+}
+
+// Generate the Blur Classes
+@include generate-blur-classes($blur-values);
+
+
+
+
+//  -----------------------------------------------------------------------------
+//  -----      Utilities for applying brightness filters to an element      -----
+//  -----------------------------------------------------------------------------
+
+$brightness-values: (
+    0: 0,
+    50: 0.5,
+    75: 0.75,
+    90: 0.9,
+    95: 0.95,
+    100: 1,
+    105: 1.05,
+    110: 1.1,
+    125: 1.25,
+    150: 1.5,
+    200: 2
+);
+
+@mixin generate-brightness-classes($values) {
+    @each $key, $value in $values {
+        .brightness-#{$key},
+        .brightness-#{$key}-hover:hover {
+            --#{$prefix}brightness: brightness(#{$value});
+        }
+    }
+}
+
+// Generate the Brightness Classes
+@include generate-brightness-classes($brightness-values);
+
+
+
+
+//  ---------------------------------------------------------------------------
+//  -----      Utilities for applying contrast filters to an element      -----
+//  ---------------------------------------------------------------------------
+
+$contrast-values: (
+    0: 0,
+    50: 0.5,
+    75: 0.75,
+    100: 1,
+    125: 1.25,
+    150: 1.5,
+    200: 2
+);
+
+@mixin generate-contrast-classes($values) {
+    @each $key, $value in $values {
+        .contrast-#{$key},
+        .contrast-#{$key}-hover:hover {
+            --#{$prefix}contrast: contrast(#{$value});
+        }
+    }
+}
+
+// Generate the Contrast Classes
+@include generate-contrast-classes($contrast-values);
+
+
+
+
+//  ------------------------------------------------------------------------------
+//  -----      Utilities for applying drop-shadow filters to an element      -----
+//  ------------------------------------------------------------------------------
+
+$drop-shadow-values: (
+    xs: var(--#{$prefix}drop-shadow-xs),
+    sm: var(--#{$prefix}drop-shadow-sm),
+    md: var(--#{$prefix}drop-shadow-md),
+    lg: var(--#{$prefix}drop-shadow-lg),
+    xl: var(--#{$prefix}drop-shadow-xl),
+    '2xl': var(--#{$prefix}drop-shadow-2xl),
+    none: var(--#{$prefix}drop-shadow-none)
+);
+
+@mixin generate-drop-shadow-classes($values) {
+    @each $key, $value in $values {
+        .drop-shadow-#{$key},
+        .drop-shadow-#{$key}-hover:hover {
+            --#{$prefix}drop-shadow: drop-shadow(#{$value});
+        }
+    }
+}
+
+// Generate the Drop Shadow Classes
+@include generate-drop-shadow-classes($drop-shadow-values);
+
+
+
+
+//  ----------------------------------------------------------------------------
+//  -----      Utilities for applying grayscale filters to an element      -----
+//  ----------------------------------------------------------------------------
+
+$grayscale-values: (
+    0: 0,
+    10: 10%,
+    25: 25%,
+    50: 50%,
+    75: 75%,
+    100: 100%
+);
+
+@mixin generate-grayscale-classes($values) {
+    @each $key, $value in $values {
+        .grayscale-#{$key},
+        .grayscale-#{$key}-hover:hover {
+            --#{$prefix}grayscale: grayscale(#{$value});
+        }
+    }
+}
+
+// Generate the Grayscale Classes
+@include generate-grayscale-classes($grayscale-values);
+
+
+
+
+//  -----------------------------------------------------------------------------
+//  -----      Utilities for applying saturation filters to an element      -----
+//  -----------------------------------------------------------------------------
+
+$saturate-values: (
+    0: 0,
+    50: 0.5,
+    100: 1,
+    150: 1.5,
+    200: 2
+);
+
+@mixin generate-saturate-classes($values) {
+    @each $key, $value in $values {
+        .saturate-#{$key},
+        .saturate-#{$key}-hover:hover {
+            --#{$prefix}saturate: saturate(#{$value});
+        }
+    }
+}
+
+// Generate the Saturate Classes
+@include generate-saturate-classes($saturate-values);
+
+
+
+
+//  --------------------------------------------------------------------
+//  -----      Define base backdrop-filter with CSS variables      -----
+//  --------------------------------------------------------------------
+
+.backdrop-filter {
+    --#{$prefix}backdrop-blur: ;
+    --#{$prefix}backdrop-brightness: ;
+    --#{$prefix}backdrop-contrast: ;
+    --#{$prefix}backdrop-grayscale: ;
+    --#{$prefix}backdrop-hue-rotate: ;
+    --#{$prefix}backdrop-invert: ;
+    --#{$prefix}backdrop-opacity: ;
+    --#{$prefix}backdrop-saturate: ;
+    --#{$prefix}backdrop-sepia: ;
+
+    -webkit-backdrop-filter: var(--#{$prefix}backdrop-blur) var(--#{$prefix}backdrop-brightness) var(--#{$prefix}backdrop-contrast) var(--#{$prefix}backdrop-grayscale) var(--#{$prefix}backdrop-hue-rotate) var(--#{$prefix}backdrop-invert) var(--#{$prefix}backdrop-opacity) var(--#{$prefix}backdrop-saturate) var(--#{$prefix}backdrop-sepia);
+    backdrop-filter: var(--#{$prefix}backdrop-blur) var(--#{$prefix}backdrop-brightness) var(--#{$prefix}backdrop-contrast) var(--#{$prefix}backdrop-grayscale) var(--#{$prefix}backdrop-hue-rotate) var(--#{$prefix}backdrop-invert) var(--#{$prefix}backdrop-opacity) var(--#{$prefix}backdrop-saturate) var(--#{$prefix}backdrop-sepia);
+}
+
+.backdrop-filter-none, .backdrop-filter-none-hover:hover {
+    backdrop-filter: none;
+}
+
+
+
+
+//  --------------------------------------------------------------------------------
+//  -----      Utilities for applying backdrop blur filters to an element      -----
+//  --------------------------------------------------------------------------------
+
+$backdrop-blur-values: (
+    xs: 4px,
+    sm: 8px,
+    md: 12px,
+    lg: 16px,
+    xl: 24px,
+    2xl: 40px,
+    3xl: 64px
+);
+
+@mixin generate-backdrop-blur-classes($values) {
+    @each $key, $value in $values {
+        .backdrop-blur-#{$key},
+        .backdrop-blur-#{$key}-hover:hover {
+            --#{$prefix}backdrop-blur: blur(#{$value});
+        }
+    }
+}
+
+// Generate the Backdrop Blur Classes
+@include generate-backdrop-blur-classes($backdrop-blur-values);
+
+
+
+
+//  -------------------------------------------------------------------------------
+//  -----      Utilities for controlling which CSS properties transition      -----
+//  -------------------------------------------------------------------------------
+
+.transition-none, .transition-none-hover:hover {
+    transition-property: none;
+}
+
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-colors {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-shadow {
+    transition-property: box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.transition-normal {
+    transition-behavior: normal;
+}
+
+.transition-discrete {
+    transition-behavior: allow-discrete;
+}
+
+
+
+
+//  -------------------------------------------------------------------------------
+//  -----      Utilities for controlling the duration of CSS transitions      -----
+//  -------------------------------------------------------------------------------
+
+$duration-values: (
+    0: 0s,
+    75: 75ms,
+    100: 100ms,
+    150: 150ms,
+    200: 200ms,
+    300: 300ms,
+    500: 500ms,
+    700: 700ms,
+    1000: 1000ms,
+    initial: initial
+);
+
+@mixin generate-duration-classes($values) {
+    @each $key, $value in $values {
+        .duration-#{$key} {
+            transition-duration: #{$value};
+        }
+    }
+}
+
+// Generate the Duration Classes
+@include generate-duration-classes($duration-values);
+
+
+
+
+//  -----------------------------------------------------------------------------
+//  -----      Utilities for controlling the easing of CSS transitions      -----
+//  -----------------------------------------------------------------------------
+
+.ease-linear {
+    transition-timing-function: linear;
+}
+
+.ease-in {
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.ease-out {
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.ease-in-out {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ease-initial {
+    transition-timing-function: initial;
+}
+
+
+
+
+//  ----------------------------------------------------------------------------
+//  -----      Utilities for controlling the delay of CSS transitions      -----
+//  ----------------------------------------------------------------------------
+
+$delay-values: (
+    0: 0s,
+    75: 75ms,
+    100: 100ms,
+    150: 150ms,
+    200: 200ms,
+    300: 300ms,
+    500: 500ms,
+    700: 700ms,
+    1000: 1000ms
+);
+
+@mixin generate-delay-classes($values) {
+    @each $key, $value in $values {
+        .delay-#{$key} {
+            transition-delay: #{$value};
+        }
+    }
+}
+
+// Generate the Delay Classes
+@include generate-delay-classes($delay-values);
+
+
+
+
+//  --------------------------------------------------------------------------
+//  -----      Utilities for animating elements with CSS animations      -----
+//  --------------------------------------------------------------------------
+
+.animate-ping {
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+    75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(-25%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+}
+
+
+
+
+//  --------------------------------------------------------------
+//  -----      Define base transform with CSS variables      -----
+//  --------------------------------------------------------------
+
+.transform {
+    // Translation Variables
+    --#{$prefix}translate-x: 0;
+    --#{$prefix}translate-y: 0;
+    --#{$prefix}translate-z: 0;
+  
+    // Rotation Variables
+    --#{$prefix}rotate-x: 0deg;
+    --#{$prefix}rotate-y: 0deg;
+    --#{$prefix}rotate-z: 0deg;
+  
+    // Skew Variables (2D only)
+    --#{$prefix}skew-x: 0deg;
+    --#{$prefix}skew-y: 0deg;
+  
+    // Scale Variables
+    --#{$prefix}scale-x: 1;
+    --#{$prefix}scale-y: 1;
+    --#{$prefix}scale-z: 1;
+    
+    // Apply Transformations
+    transform: translate3d(var(--#{$prefix}translate-x), var(--#{$prefix}translate-y), var(--#{$prefix}translate-z)) 
+               rotateX(var(--#{$prefix}rotate-x)) 
+               rotateY(var(--#{$prefix}rotate-y)) 
+               rotateZ(var(--#{$prefix}rotate-z)) 
+               skewX(var(--#{$prefix}skew-x)) 
+               skewY(var(--#{$prefix}skew-y)) 
+               scale3d(var(--#{$prefix}scale-x), var(--#{$prefix}scale-y), var(--#{$prefix}scale-z));
+}
+
+.transform-none, .transform-none-hover:hover {
+    transform: none;
+}
+
+.transform-3d {
+    transform-style: preserve-3d;
+}
+
+.transform-flat {
+    transform-style: flat;
+}
+
+.backface-hidden {
+	backface-visibility: hidden;
+}
+
+.backface-visible {
+	backface-visibility: visible;
+}
+
+
+
+
+//  -------------------------------------------------------------------
+//  -----      Utilities for scaling elements with transform      -----
+//  -------------------------------------------------------------------
+
+.scale-0, .scale-0-hover:hover {
+    --#{$prefix}scale-x: 0;
+    --#{$prefix}scale-y: 0;
+}
+
+.scale-x-0, .scale-x-0-hover:hover {
+    --#{$prefix}scale-x: 0;
+}
+
+.scale-y-0, .scale-y-0-hover:hover {
+    --#{$prefix}scale-y: 0;
+}
+
+.scale-z-0, .scale-z-0-hover:hover {
+    --#{$prefix}scale-z: 0;
+}
+
+
+
+$scale-values: (
+    50: 0.5,
+    75: 0.75,
+    90: 0.9,
+    95: 0.95,
+    100: 1,
+    105: 1.05,
+    110: 1.1,
+    125: 1.25,
+    150: 1.5
+);
+
+@mixin generate-scale-classes($values) {
+    @each $key, $value in $values {
+        // Uniform Scaling
+        .scale-#{$key}, .scale-#{$key}-hover:hover {
+            --#{$prefix}scale-x: #{$value};
+            --#{$prefix}scale-y: #{$value};
+        }
+
+        // X-Axis Scaling
+        .scale-x-#{$key}, .scale-x-#{$key}-hover:hover {
+            --#{$prefix}scale-x: #{$value};
+        }
+
+        // Y-Axis Scaling
+        .scale-y-#{$key}, .scale-y-#{$key}-hover:hover {
+            --#{$prefix}scale-y: #{$value};
+        }
+
+        // Z-Axis Scaling
+        .scale-z-#{$key}, .scale-z-#{$key}-hover:hover {
+            --#{$prefix}scale-z: #{$value};
+        }
+    }
+}
+
+// Generate the Scale Classes
+@include generate-scale-classes($scale-values);
+
+
+
+
+//  --------------------------------------------------------------------
+//  -----      Utilities for rotating elements with transform      -----
+//  -----      Use .rotate-1 to rotate on 1deg                     -----
+//  -----      Use .rotate-n1 to rotate on -1deg                   -----
+//  --------------------------------------------------------------------
+
+.rotate-0, .rotate-0-hover:hover {
+    --#{$prefix}rotate-z: 0deg;
+}
+.rotate-z-0, .rotate-z-0-hover:hover {
+    --#{$prefix}rotate-z: 0deg;
+}
+.rotate-y-0, .rotate-y-0-hover:hover {
+    --#{$prefix}rotate-y: 0deg;
+}
+.rotate-x-0, .rotate-x-0-hover:hover {
+    --#{$prefix}rotate-x: 0deg;
+}
+
+
+
+$angles-values: (1, 2, 3, 6, 12, 45, 90, 180);
+
+@each $angle in $angles-values {
+    $positive-angle: $angle + deg;
+    $negative-angle: -$angle + deg;
+
+
+    // rotate
+    // LTR
+    .rotate-#{$angle}, .rotate-#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$positive-angle};
+    }
+
+    // LTR
+    .rotate-n#{$angle}, .rotate-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-#{$angle}, [dir="rtl"] .rotate-#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-n#{$angle}, [dir="rtl"] .rotate-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$positive-angle};
+    }
+    
+
+    // rotate-z
+    // LTR
+    .rotate-z-#{$angle}, .rotate-z-#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$positive-angle};
+    }
+
+    // LTR
+    .rotate-z-n#{$angle}, .rotate-z-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-z-#{$angle}, [dir="rtl"] .rotate-z-#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-z-n#{$angle}, [dir="rtl"] .rotate-z-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-z: #{$positive-angle};
+    }
+
+
+    // rotate-y
+    // LTR
+    .rotate-y-#{$angle}, .rotate-y-#{$angle}-hover:hover {
+        --#{$prefix}rotate-y: #{$positive-angle};
+    }
+
+    // LTR
+    .rotate-y-n#{$angle}, .rotate-y-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-y: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-y-#{$angle}, [dir="rtl"] .rotate-y-#{$angle}-hover:hover {
+        --#{$prefix}rotate-y: #{$negative-angle};
+    }
+
+    // RTL
+    [dir="rtl"] .rotate-y-n#{$angle}, [dir="rtl"] .rotate-y-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-y: #{$positive-angle};
+    }
+
+
+    // rotate-x
+    // LTR
+    .rotate-x-#{$angle}, .rotate-x-#{$angle}-hover:hover {
+        --#{$prefix}rotate-x: #{$positive-angle};
+    }
+
+    // LTR
+    .rotate-x-n#{$angle}, .rotate-x-n#{$angle}-hover:hover {
+        --#{$prefix}rotate-x: #{$negative-angle};
+    }
+}
+
+
+
+
+//  -----------------------------------------------------------------------
+//  -----      Utilities for translating elements with transform      -----
+//  -----      Use .translate-x-1 to translate on 0.25rem             -----
+//  -----      Use .translate-x-n1 to translate on -0.25rem           -----
+//  -----------------------------------------------------------------------
+
+.translate-x-0, .translate-x-0-hover:hover {
+    --#{$prefix}translate-x: 0rem;
+}
+
+.translate-y-0, .translate-y-0-hover:hover {
+    --#{$prefix}translate-y: 0rem;
+}
+
+.translate-z-0, .translate-z-0-hover:hover {
+    --#{$prefix}translate-z: 0rem;
+}
+
+
+
+$translate-values: (
+    1: 0.25rem,
+    2: 0.5rem,
+    3: 0.75rem,
+    4: 1rem,
+    5: 1.5rem,
+    6: 2rem,
+    7: 3rem,
+    8: 4rem,
+    25: 25%,
+    50: 50%,
+    75: 75%,
+    100: 100%
+);
+
+@mixin generate-translate-classes($axis, $values) {
+    @each $key, $value in $values {
+        // Positive Translate Classes
+        .translate-#{$axis}-#{$key},
+        .translate-#{$axis}-#{$key}-hover:hover {
+            --#{$prefix}translate-#{$axis}: #{$value};
+        }
+
+        // Negative Translate Classes
+        .translate-#{$axis}-n#{$key},
+        .translate-#{$axis}-n#{$key}-hover:hover {
+            --#{$prefix}translate-#{$axis}: -#{$value};
+        }
+
+        // RTL Support for Translate X
+        @if $axis == 'x' {
+            [dir="rtl"] .translate-#{$axis}-n#{$key},
+            [dir="rtl"] .translate-#{$axis}-n#{$key}-hover:hover {
+                --#{$prefix}translate-#{$axis}: #{$value};
+            }
+
+            [dir="rtl"] .translate-#{$axis}-#{$key},
+            [dir="rtl"] .translate-#{$axis}-#{$key}-hover:hover {
+                --#{$prefix}translate-#{$axis}: -#{$value};
+            }
+        }
+    }
+}
+
+// Generate Translate Classes for X, Y, and Z axes
+@include generate-translate-classes('x', $translate-values);
+@include generate-translate-classes('y', $translate-values);
+@include generate-translate-classes('z', $translate-values);
+
+
+
+
+//  -------------------------------------------------------------------
+//  -----      Utilities for skewing elements with transform      -----
+//  -----      Use .skew-x-1 to skew on 1deg                      -----
+//  -----      Use .skew-x-n1 to skew on -1deg                    -----
+//  -------------------------------------------------------------------
+
+.skew-x-0, .skew-x-0-hover:hover {
+    --#{$prefix}skew-x: 0deg;
+}
+
+.skew-y-0, .skew-y-0-hover:hover {
+    --#{$prefix}skew-y: 0deg;
+}
+
+
+$skew-angles: (1, 2, 3, 6, 12);
+
+@mixin generate-skew-classes($axis, $angles) {
+    @each $angle in $angles {
+        // Positive Skew Classes
+        .skew-#{$axis}-#{$angle},
+        .skew-#{$axis}-#{$angle}-hover:hover {
+            --#{$prefix}skew-#{$axis}: #{$angle}deg;
+        }
+
+        [dir="rtl"] .skew-#{$axis}-n#{$angle},
+        [dir="rtl"] .skew-#{$axis}-n#{$angle}-hover:hover {
+            --#{$prefix}skew-#{$axis}: #{$angle}deg;
+        }
+
+        // Negative Skew Classes
+        .skew-#{$axis}-n#{$angle},
+        .skew-#{$axis}-n#{$angle}-hover:hover {
+            --#{$prefix}skew-#{$axis}: -#{$angle}deg;
+        }
+
+        [dir="rtl"] .skew-#{$axis}-#{$angle},
+        [dir="rtl"] .skew-#{$axis}-#{$angle}-hover:hover {
+            --#{$prefix}skew-#{$axis}: -#{$angle}deg;
+        }
+    }
+}
+
+// Generate Skew Classes for X and Y axes
+@include generate-skew-classes('x', $skew-angles);
+@include generate-skew-classes('y', $skew-angles);
+
+
+
+
+//  ------------------------------------------------------------------------------------------------
+//  -----      Utilities for controlling an element's perspective when placed in 3D space      -----
+//  ------------------------------------------------------------------------------------------------
+
+.perspective-dramatic {
+    perspective: 100px;
+}
+
+.perspective-near {
+	perspective: 300px;
+}
+
+.perspective-normal {
+	perspective: 500px;
+}
+
+.perspective-midrange {
+	perspective: 800px;
+}
+
+.perspective-distant {
+	perspective: 1200px;
+}
+
+.perspective-none {
+	perspective: none;
+}
+
+
+
+
+//  ------------------------------------------------------------------------------------------
+//  -----      Utilities for specifying the origin for an element's transformations      -----
+//  ------------------------------------------------------------------------------------------
+
+.origin-center {
+    transform-origin: center;
+}
+
+.origin-top {
+    transform-origin: top;
+}
+
+.origin-bottom {
+    transform-origin: bottom;
+}
+
+
+.origin-top-end {
+    transform-origin: top right;
+}
+
+.origin-end {
+    transform-origin: right;
+}
+
+.origin-bottom-end {
+    transform-origin: bottom right;
+}
+
+
+[dir="rtl"] .origin-top-end {
+    transform-origin: top left;
+}
+
+[dir="rtl"] .origin-end {
+    transform-origin: left;
+}
+
+[dir="rtl"] .origin-bottom-end {
+    transform-origin: bottom left;
+}
+
+
+.origin-bottom-start {
+    transform-origin: bottom left;
+}
+
+.origin-start {
+    transform-origin: left;
+}
+
+.origin-top-start {
+    transform-origin: top left;
+}
+
+
+[dir="rtl"] .origin-bottom-start {
+    transform-origin: bottom right;
+}
+
+[dir="rtl"] .origin-start {
+    transform-origin: right;
+}
+
+[dir="rtl"] .origin-top-start {
+    transform-origin: top right;
+}
+
+
+
+
+//  --------------------------------------------------------------------------------------------------------
+//  -----      Utilities for controlling an element's perspective origin when placed in 3D space.      -----
+//  --------------------------------------------------------------------------------------------------------
+
+.perspective-origin-center {
+    perspective-origin: center;
+}
+
+.perspective-origin-top {
+    perspective-origin: top;
+}
+
+.perspective-origin-bottom {
+    perspective-origin: bottom;
+}
+
+
+.perspective-origin-top-end {
+    perspective-origin: top right;
+}
+
+.perspective-origin-end {
+    perspective-origin: right;
+}
+
+.perspective-origin-bottom-end {
+    perspective-origin: bottom right;
+}
+
+
+[dir="rtl"] .perspective-origin-top-end {
+    perspective-origin: top left;
+}
+
+[dir="rtl"] .perspective-origin-end {
+    perspective-origin: left;
+}
+
+[dir="rtl"] .perspective-origin-bottom-end {
+    perspective-origin: bottom left;
+}
+
+
+.perspective-origin-bottom-start {
+    perspective-origin: bottom left;
+}
+
+.perspective-origin-start {
+    perspective-origin: left;
+}
+
+.perspective-origin-top-start {
+    perspective-origin: top left;
+}
+
+
+[dir="rtl"] .perspective-origin-bottom-start {
+    perspective-origin: bottom right;
+}
+
+[dir="rtl"] .perspective-origin-start {
+    perspective-origin: right;
+}
+
+[dir="rtl"] .perspective-origin-top-start {
+    perspective-origin: top right;
+}
+
+
+
+
+//  ----------------------------------------------------------------------------------
+//  -----      Utilities for setting the width and the height of an element      -----
+//  ----------------------------------------------------------------------------------
+
+// Width & Height Values
+$widths-heights: (
+    0: 0px,
+    1: 0.25rem,
+    2: 0.5rem,
+    3: 0.75rem,
+    4: 1rem,
+    "4-extra": 1.25rem,
+    5: 1.5rem,
+    6: 2rem,
+    "6-extra": 2.5rem,
+    7: 3rem,
+    8: 4rem,
+    9: 6rem,
+    10: 8rem,
+    11: 10rem,
+    12: 12rem
+);
+
+// SASS Mixin to Generate Width & Height Classes
+@mixin generate-width-height-classes($widths-heights) {
+    @each $key, $value in $widths-heights {
+        .w-#{$key} {
+            width: $value;
+        }
+
+        .h-#{$key} {
+            height: $value;
+        }
+    }
+}
+
+// Generate the Classes
+@include generate-width-height-classes($widths-heights);
+
+
+
+
+//  -----------------------------------------------------------------------
+//  -----      Utilities for controlling an element's mask image      -----
+//  -----------------------------------------------------------------------
+
+.mask-image {
+    // LINEAR MASK VARIABLES
+    --#{$prefix}mask-linear: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-linear-position: 0deg;
+    --#{$prefix}mask-linear-from-position: 0%;
+    --#{$prefix}mask-linear-to-position: 100%;
+    --#{$prefix}mask-linear-from-color: black;
+    --#{$prefix}mask-linear-to-color: transparent;
+
+    // RADIAL MASK VARIABLES
+    --#{$prefix}mask-radial: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-radial-position: center;
+    --#{$prefix}mask-radial-shape: ellipse;
+    --#{$prefix}mask-radial-size: farthest-corner;
+    --#{$prefix}mask-radial-from-position: 0%;
+    --#{$prefix}mask-radial-to-position: 100%;
+    --#{$prefix}mask-radial-from-color: black;
+    --#{$prefix}mask-radial-to-color: transparent;
+
+    // CONIC MASK VARIABLES
+    --#{$prefix}mask-conic: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-conic-position: 0deg;
+    --#{$prefix}mask-conic-from-position: 0%;
+    --#{$prefix}mask-conic-to-position: 100%;
+    --#{$prefix}mask-conic-from-color: black;
+    --#{$prefix}mask-conic-to-color: transparent;
+
+    // DIRECTIONAL MASK GRADIENTS
+    --#{$prefix}mask-top: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-top-from-position: 0%;
+    --#{$prefix}mask-top-to-position: 100%;
+    --#{$prefix}mask-top-from-color: black;
+    --#{$prefix}mask-top-to-color: transparent;
+
+    --#{$prefix}mask-bottom: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-bottom-from-position: 0%;
+    --#{$prefix}mask-bottom-to-position: 100%;
+    --#{$prefix}mask-bottom-from-color: black;
+    --#{$prefix}mask-bottom-to-color: transparent;
+
+    --#{$prefix}mask-start: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-start-from-position: 0%;
+    --#{$prefix}mask-start-to-position: 100%;
+    --#{$prefix}mask-start-from-color: black;
+    --#{$prefix}mask-start-to-color: transparent;
+
+    --#{$prefix}mask-end: linear-gradient(#fff, #fff);
+    --#{$prefix}mask-end-from-position: 0%;
+    --#{$prefix}mask-end-to-position: 100%;
+    --#{$prefix}mask-end-from-color: black;
+    --#{$prefix}mask-end-to-color: transparent;
+
+    // The mask-image Property
+    -webkit-mask-image: var(--#{$prefix}mask-linear), var(--#{$prefix}mask-radial), var(--#{$prefix}mask-conic);
+    mask-image: var(--#{$prefix}mask-linear), var(--#{$prefix}mask-radial), var(--#{$prefix}mask-conic);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+
+.mask-top {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-top: linear-gradient(to top, var(--#{$prefix}mask-top-from-color) var(--#{$prefix}mask-top-from-position), var(--#{$prefix}mask-top-to-color) var(--#{$prefix}mask-top-to-position));
+}
+
+.mask-bottom {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-bottom: linear-gradient(to bottom, var(--#{$prefix}mask-bottom-from-color) var(--#{$prefix}mask-bottom-from-position), var(--#{$prefix}mask-bottom-to-color) var(--#{$prefix}mask-bottom-to-position));
+}
+
+[dir="ltr"] .mask-start {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-start: linear-gradient(to left, var(--#{$prefix}mask-start-from-color) var(--#{$prefix}mask-start-from-position), var(--#{$prefix}mask-start-to-color) var(--#{$prefix}mask-start-to-position));
+}
+
+[dir="rtl"] .mask-start {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-start: linear-gradient(to right, var(--#{$prefix}mask-start-from-color) var(--#{$prefix}mask-start-from-position), var(--#{$prefix}mask-start-to-color) var(--#{$prefix}mask-start-to-position));
+}
+
+[dir="ltr"] .mask-end {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-end: linear-gradient(to right, var(--#{$prefix}mask-end-from-color) var(--#{$prefix}mask-end-from-position), var(--#{$prefix}mask-end-to-color) var(--#{$prefix}mask-end-to-position));
+}
+
+[dir="rtl"] .mask-end {
+    --#{$prefix}mask-linear: var(--#{$prefix}mask-top), var(--#{$prefix}mask-bottom), var(--#{$prefix}mask-start), var(--#{$prefix}mask-end);
+    --#{$prefix}mask-end: linear-gradient(to left, var(--#{$prefix}mask-end-from-color) var(--#{$prefix}mask-end-from-position), var(--#{$prefix}mask-end-to-color) var(--#{$prefix}mask-end-to-position));
+}
+
+
+$mask-percentages: 0, 10, 25, 50, 75, 90, 100;
+
+// Mixin to generate from/to classes for a given side
+@mixin gen-mask-side($side-name) {
+    @each $pct in $mask-percentages {
+        .mask-#{$side-name}-from-#{$pct} {
+            --#{$prefix}mask-#{$side-name}-from-position: #{$pct}%;
+        }
+
+        .mask-#{$side-name}-to-#{$pct} {
+            --#{$prefix}mask-#{$side-name}-to-position: #{$pct}%;
+        }
+    }
+}
+
+
+// Generate top, bottom, start, and end sides
+@include gen-mask-side(top);
+@include gen-mask-side(bottom);
+@include gen-mask-side(start);
+@include gen-mask-side(end);
+
+
+// Mixin to generate mask-none-{breakpoint} classes
+@mixin generate-mask-none-breakpoints {
+    // Get breakpoint names and values as lists
+    $breakpoint-names: map-keys($grid-breakpoints);
+    $breakpoint-values: map-values($grid-breakpoints);
+
+    // Loop through each breakpoint to create range-based disable classes
+    @for $i from 1 through length($breakpoint-names) {
+        $current-bp: nth($breakpoint-names, $i);
+        $current-val: nth($breakpoint-values, $i);
+        $next-val: if($i < length($breakpoint-values), nth($breakpoint-values, $i + 1), null);
+
+        .mask-none-#{$current-bp} {
+            @if $current-bp == 'xs' {
+                // XS case (0 to sm)
+                $max-width: nth($breakpoint-values, 2) - 0.02;
+                @media (min-width: $current-val) and (max-width: #{$max-width}) {
+                    -webkit-mask-image: none !important;
+                    mask-image: none !important;
+                }
+            }
+            @else if $current-bp == 'xxl' {
+                // XXL case (xxl and up)
+                @media (min-width: $current-val) {
+                    -webkit-mask-image: none !important;
+                    mask-image: none !important;
+                }
+            }
+            @else {
+                // Middle breakpoints (current to next)
+                $max-width: $next-val - 0.02;
+                @media (min-width: $current-val) and (max-width: #{$max-width}) {
+                    -webkit-mask-image: none !important;
+                    mask-image: none !important;
+                }
+            }
+        }
+    }
+}
+
+.mask-none {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+// Include the mixin to generate classes
+@include generate-mask-none-breakpoints;
+
+
+

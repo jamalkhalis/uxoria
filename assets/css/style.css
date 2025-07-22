@@ -1,7 +1,8 @@
+
 /*  
-  -------------------------------------------
-  -----      CSS for the font used      -----
-  -------------------------------------------
+  --------------------------------------------------------------
+  -----      Import 'Inter' font and apply it to body      -----
+  --------------------------------------------------------------
 */
 
 @import url('./font/inter.css');
@@ -13,61 +14,88 @@ body {
 
 
 
+
+
 /*  
-  ------------------------------------------- 
-  -----      CSS for the preloader      -----
-  -------------------------------------------
+  ----------------------------------------------------------------- 
+  -----      Loader animation before displaying the page      -----
+  -----------------------------------------------------------------
 */
 
 .loader-wrapper {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    right: 0 !important;
-    background-color: rgba(var(--bs-body-bg-rgb), 1) !important;
-    display:flex;
-    justify-content: center !important;
-    align-items: center !important;
     z-index: 2000 !important;
 }
 
 
 
+
+
 /*  
-  -------------------------------------------------------------------------------- 
-  -----      CSS for the default styles for both directions RTL and LTR      -----
-  --------------------------------------------------------------------------------
+  --------------------------------------------
+  -----      Top navigation styling      -----
+  --------------------------------------------
 */
 
-.left-to-right {
-    display: none !important;
-}
-.right-to-left {
-    display: none !important;
-}
-[dir="ltr"] .left-to-right {
-    display: inline !important;
-}
-[dir="rtl"] .right-to-left {
-    display: inline !important;
+.navigation {
+    z-index: 1030;
 }
 
-[dir="rtl"] .rtl-flip {
-    transform: scaleX(-1) !important;
+#bd-theme-light-dark-auto .dropdown-item.active, #bd-theme-light-dark-auto .dropdown-item:active {
+  color: var(--bs-dropdown-link-active-color) !important;
+  background: var(--bs-dropdown-link-active-bg) !important;
 }
 
-[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-    transform: scaleX(-1);
-}
 
 
 
 
 /*  
-  -------------------------------------------  
-  -----      CSS for the AOS's RTL      -----
-  -------------------------------------------
+  ------------------------------------------------  
+  -----      Back-to-top button styling      -----
+  ------------------------------------------------
+*/
+
+.btn-back-to-top {
+    position: fixed;
+    bottom: 20px;
+    display: none;
+    z-index: 2;
+}
+
+[dir="ltr"] .btn-back-to-top {
+    right: 20px;
+}
+
+[dir="rtl"] .btn-back-to-top {
+    left: 20px;
+}
+
+
+
+
+
+/*  
+  ------------------------------------------------  
+  -----      Additional classes styling      -----
+  ------------------------------------------------
+*/
+
+.img-scale-up-hover img {
+    transition: transform 1s ease-in-out;
+}
+
+.img-scale-up-hover:hover img {
+    transform: scale(1.15);
+}
+
+
+
+
+
+/*  
+  ---------------------------------------------------------------------------------------  
+  -----      AOS (Animate on Scroll) library for right-to-left (RTL) languages      -----
+  ---------------------------------------------------------------------------------------
 */
 
 [dir="rtl"] [data-aos=fade-left] {
@@ -126,29 +154,5 @@ body {
 }
 
 
-
-
-
-/*  
-  ----------------------------------------------------  
-  -----      CSS for the button back to top      -----
-  ----------------------------------------------------
-*/
-
-.btn-back-to-top {
-    position: fixed;
-    color: white;
-    bottom: 20px;
-    display: none;
-    z-index: 10;
-}
-
-[dir="ltr"] .btn-back-to-top {
-    right: 20px;
-}
-
-[dir="rtl"] .btn-back-to-top {
-    left: 20px;
-}
 
 
